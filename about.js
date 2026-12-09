@@ -11,8 +11,8 @@ const aboutIcon = (name, size = 28) => {
 window.prodigiosAboutContent = () => {
   const details = [
     ['people', 'Para todas las edades', 'Niños, jóvenes y adultos.'],
-    ['music', 'Tu instrumento, tu voz', 'Piano, guitarra, violín y canto.'],
-    ['pin', 'Nos encontramos en Tacna', 'Clases de música presenciales.']
+    ['music', 'Instrumentos y canto', 'Piano, guitarra, violín y canto.'],
+    ['pin', 'Sede en Tacna', 'Clases de música presenciales.']
   ];
   const approach = [
     ['listen', 'Escuchar', 'Conocer tu experiencia, tus gustos y lo que quieres aprender.'],
@@ -25,7 +25,7 @@ window.prodigiosAboutContent = () => {
     <div class="home-container about-hero-layout">
       <div class="about-hero-copy">
         <p class="home-eyebrow">NOSOTROS · PRODIGIOS</p>
-        <h1 id="about-title">Un lugar para<br><em>hacer música.</em></h1>
+        <h1 id="about-title">Sobre <em>Prodigios</em></h1>
         <p>Somos Prodigios, una academia de música en Tacna. Acompañamos a niños, jóvenes y adultos a encontrar su sonido, con clases presenciales y atención cercana.</p>
         <div class="about-hero-actions">
           <a class="home-button home-button-gold" href="cursos.html">Explora los cursos <span class="home-button-arrow" aria-hidden="true">→</span></a>
@@ -42,8 +42,8 @@ window.prodigiosAboutContent = () => {
     <div class="home-container">
       <div class="about-essence-layout about-reveal">
         <div>
-          <p class="home-eyebrow">NUESTRA ESENCIA</p>
-          <h2 id="about-essence-title">La música empieza<br>por <em>escucharte.</em></h2>
+          <p class="home-eyebrow">LA ACADEMIA</p>
+          <h2 id="about-essence-title">Formación musical</h2>
         </div>
         <div class="about-essence-copy">
           <p>En Prodigios combinamos técnica, creatividad y práctica para acompañar cada proceso de aprendizaje. Partimos de lo que te gusta escuchar y de lo que quieres aprender a tocar o cantar.</p>
@@ -62,8 +62,8 @@ window.prodigiosAboutContent = () => {
         <img src="assets/hero-violin.png" width="1916" height="821" alt="Imagen ilustrativa de una alumna concentrada en la práctica del violín" loading="lazy" decoding="async">
       </figure>
       <div class="about-approach-copy about-reveal">
-        <p class="home-eyebrow">NUESTRA FORMA DE ENSEÑAR</p>
-        <h2 id="about-approach-title">Tu ritmo.<br><em>Nuestro acompañamiento.</em></h2>
+        <p class="home-eyebrow">CLASES PRESENCIALES</p>
+        <h2 id="about-approach-title">Método de <em>enseñanza</em></h2>
         <p>La música se aprende, se comparte y se vive. Te acompañamos para que cada nueva técnica tenga sentido en la música que quieres hacer.</p>
         <ul class="about-approach-list">
           ${approach.map(([icon, title, description]) => `<li><span class="about-approach-icon">${aboutIcon(icon)}</span><div><h3>${title}</h3><p>${description}</p></div></li>`).join('')}
@@ -76,7 +76,7 @@ window.prodigiosAboutContent = () => {
   <section class="about-life" aria-labelledby="about-life-title">
     <div class="home-container about-life-layout">
       <div class="about-life-heading about-reveal">
-        <div><p class="home-eyebrow">LA MÚSICA EN EL DÍA A DÍA</p><h2 id="about-life-title">Practicar, expresarte<br>y <em>disfrutar.</em></h2></div>
+        <div><p class="home-eyebrow">PRÁCTICA MUSICAL</p><h2 id="about-life-title">Actividades de la academia</h2></div>
         <p class="about-life-copy">Una melodía al piano, un acorde de guitarra o tu propia voz. Cada encuentro es una oportunidad para descubrir cómo quieres hacer música.</p>
       </div>
       <figure class="about-life-photo about-life-piano about-reveal"><img src="assets/courses-sheet.png" width="1448" height="1086" alt="Imagen ilustrativa de las manos de un pianista sobre las teclas" loading="lazy" decoding="async"></figure>
@@ -92,8 +92,8 @@ window.prodigiosAboutContent = () => {
     <img src="assets/final-cta.png" alt="Imagen ilustrativa de una partitura abierta junto a un piano" loading="lazy" decoding="async">
     <div class="home-final-shade"></div>
     <div class="home-container home-final-content about-reveal">
-      <p class="home-eyebrow">TU PRÓXIMO PASO</p>
-      <h2 id="about-final-title">Encuentra tu lugar<br><em>en Prodigios.</em></h2>
+      <p class="home-eyebrow">CONSULTAS</p>
+      <h2 id="about-final-title">Orientación para elegir un curso</h2>
       <p>Cuéntanos qué te gustaría aprender. Te ayudaremos a elegir el curso para ti o tu familia.</p>
       <a class="home-button home-button-gold" href="contacto.html#formulario">Hablemos de tu próxima clase <span class="home-button-arrow" aria-hidden="true">→</span></a>
     </div>

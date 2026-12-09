@@ -27,3 +27,37 @@ window.prodigiosFooter = () => {
   const contactLink = hash => document.body.dataset.page === 'contacto' ? hash : `contacto.html${hash}`;
   return `<footer class="home-footer" aria-label="Pie de página"><div class="home-container home-footer-top"><div class="home-footer-intro">${contactBrand()}<p>Clases presenciales de piano, guitarra, violín y canto para niños, jóvenes y adultos en Tacna.</p><a class="home-button home-button-gold" href="${contactLink('#whatsapp')}">${contactIcon('whatsapp', 18)}<span>Consultar horarios</span><span class="home-button-arrow" aria-hidden="true">→</span></a></div><div class="home-footer-grid"><div class="home-footer-column"><h2>Navegación</h2><nav aria-label="Navegación secundaria">${pages.map(item => `<a href="${item.href}">${item.label}</a>`).join('')}</nav></div><div class="home-footer-column"><h2>Cursos</h2><nav aria-label="Cursos de Prodigios"><a href="cursos.html#piano">Piano</a><a href="cursos.html#guitarra">Guitarra</a><a href="cursos.html#violin">Violín</a><a href="cursos.html#canto">Canto</a></nav></div><div class="home-footer-column home-footer-contact"><h2>Contacto</h2><span>${contactIcon('pin', 17)} Tacna, Perú</span><a href="${contactLink('#whatsapp')}">${contactIcon('whatsapp', 17)} Escribir por WhatsApp</a><a href="${contactLink('#formulario')}">Formulario de contacto <span aria-hidden="true">↗</span></a></div></div></div><div class="home-container home-footer-bottom"><span>© Academia de Música Prodigios</span><span><a href="${prodigiosContact.facebook}" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="${prodigiosContact.tiktok}" target="_blank" rel="noopener noreferrer">TikTok</a></span><a href="#top">Volver arriba ↑</a></div></footer>`;
 };
+
+
+// Published faculty profiles, shared by the home page and the faculty directory.
+const academyFaculty = [
+  {
+    id: 'freddy-valle', name: 'Freddy Valle Calizaya', area: 'Piano', course: 'piano',
+    photo: 'assets/docentes/freddy-valle.webp',
+    bio: 'Licenciado como Artista Profesional en Música.'
+  },
+  {
+    id: 'percy-conde', name: 'Percy Conde Ramos', area: 'Guitarra', course: 'guitarra',
+    photo: 'assets/docentes/percy-conde.webp',
+    bio: 'Licenciado como Artista Profesional en Música y licenciado en Educación Artística, especialidad Música. Enseña técnica de guitarra, lectura musical e interpretación a niños y jóvenes.',
+    experience: [
+      'Desde 2018 · Escuela de Música Prodigios. Talleres de guitarra y ensamble instrumental.',
+      '2019 · I.E.E. Francisco Antonio de Zela. Talleres de guitarra y ensamble de guitarras en secundaria.',
+      '2018 · I.E. Coronel Bolognesi. Talleres de guitarra y ensamble de instrumentos andinos en secundaria.',
+      '2017 · I.E. María Ugarteche de Mac Lean. Talleres de guitarra y ensamble de guitarras en primaria y secundaria.'
+    ]
+  },
+  {
+    id: 'luis-ramos', name: 'Luis Rey Joel Ramos Calderon', area: 'Canto', course: 'canto',
+    initials: 'LR', bio: 'Licenciado como Artista Profesional en Música.'
+  },
+  {
+    id: 'william-torres', name: 'William Torres Payehuanca', area: 'Música antigua',
+    initials: 'WT',
+    bio: 'Artista profesional egresado de la ESFAP Francisco Laso. Fundó el Ensamble de Música Antigua «Passione» y promueve el estudio de la música antigua en Tacna. Ha dirigido eventos de difusión de música clásica y contemporánea en Tacna y Arica.'
+  }
+];
+
+const facultyPortrait = person => person.photo
+  ? `<img class="faculty-portrait" src="${person.photo}" alt="Retrato de ${person.name}" loading="lazy" decoding="async">`
+  : `<span class="faculty-monogram" aria-hidden="true">${person.initials}</span>`;

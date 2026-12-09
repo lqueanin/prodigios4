@@ -1,21 +1,21 @@
 const coursePrograms = {
   piano: {
-    caption: 'Sensibilidad y técnica, nota a nota.',
+    caption: 'Lectura y técnica de piano',
     image: 'Manos de un pianista sobre las teclas de un piano',
     lessons: ['Lectura musical y coordinación de ambas manos.', 'Técnica y expresión al tocar.', 'Repertorio para poner en práctica lo aprendido.']
   },
   guitarra: {
-    caption: 'Tus canciones empiezan con un acorde.',
+    caption: 'Acordes y acompañamiento',
     image: 'Guitarrista practicando con una guitarra acústica',
     lessons: ['Acordes, cambios y acompañamiento.', 'Ritmo y diferentes formas de tocar.', 'Canciones para construir tu repertorio.']
   },
   violin: {
-    caption: 'Encuentra tu voz entre las cuerdas.',
+    caption: 'Afinación y técnica de arco',
     image: 'Estudiante tocando el violín con un arco',
     lessons: ['Postura y manejo del instrumento y el arco.', 'Afinación, lectura y técnica.', 'Repertorio clásico y contemporáneo.']
   },
   canto: {
-    caption: 'Aprende a conocer y cuidar tu voz.',
+    caption: 'Respiración y técnica vocal',
     image: 'Cantante interpretando una canción frente a un micrófono',
     lessons: ['Respiración y técnica vocal.', 'Afinación y expresión al cantar.', 'Interpretación y confianza con tu repertorio.']
   }
@@ -32,8 +32,8 @@ window.prodigiosCoursesContent = () => {
     <section class="courses-hero" aria-labelledby="courses-title">
       <div class="home-container courses-hero-layout">
         <div class="courses-hero-copy">
-          <p class="home-eyebrow">CURSOS DE MÚSICA · TACNA</p>
-          <h1 id="courses-title">Encuentra el instrumento que conecta <em>contigo.</em></h1>
+          <p class="home-eyebrow">CLASES PRESENCIALES · TACNA</p>
+          <h1 id="courses-title">Cursos de <em>música</em></h1>
           <p>Elige el piano, la guitarra, el violín o tu propia voz. Aprende a tu ritmo, con clases presenciales y un acompañamiento cercano.</p>
           <div class="courses-hero-actions">
             ${homeButton('Explorar cursos', '#oferta')}
@@ -49,7 +49,7 @@ window.prodigiosCoursesContent = () => {
     <section class="courses-offer" id="oferta" aria-labelledby="courses-offer-title">
       <div class="home-container">
         <div class="courses-offer-heading">
-          <div><p class="home-eyebrow">NUESTROS CURSOS</p><h2 id="courses-offer-title">Cuatro maneras de<br><em>hacer música.</em></h2></div>
+          <div><p class="home-eyebrow">NUESTROS CURSOS</p><h2 id="courses-offer-title">Programas por <em>especialidad</em></h2></div>
           <p>Para niños, jóvenes y adultos.<br>Desde tus primeras notas hasta el siguiente paso en tu aprendizaje.</p>
         </div>
         <div class="courses-directory" role="tablist" aria-label="Seleccionar un curso">
@@ -88,12 +88,12 @@ window.prodigiosCoursesContent = () => {
       <div class="home-container courses-approach-layout">
         <div class="courses-approach-copy">
           <p class="home-eyebrow">APRENDER EN PRODIGIOS</p>
-          <h2 id="courses-approach-title">Tu ritmo.<br>Nuestro <em>acompañamiento.</em></h2>
+          <h2 id="courses-approach-title">Cómo se organizan las clases</h2>
           <p>La música se aprende, se comparte y se vive. Combinamos técnica y práctica en un ambiente cercano, creativo y motivador.</p>
           <ul class="courses-approach-list">
-            <li><span class="courses-approach-icon">${homeIcon('teacher', 26)}</span><div><h3>Partimos de ti</h3><p>Tu experiencia, tus gustos y lo que quieres aprender.</p></div></li>
-            <li><span class="courses-approach-icon">${homeIcon('note', 26)}</span><div><h3>Aprendemos haciendo música</h3><p>Práctica y técnica conectadas con el instrumento o la voz.</p></div></li>
-            <li><span class="courses-approach-icon">${homeIcon('growth', 26)}</span><div><h3>Te acompañamos al avanzar</h3><p>Atención personalizada durante tu proceso de aprendizaje.</p></div></li>
+            <li><span class="courses-approach-icon">${homeIcon('teacher', 26)}</span><div><h3>Objetivos del alumno</h3><p>Tu experiencia, tus gustos y lo que quieres aprender.</p></div></li>
+            <li><span class="courses-approach-icon">${homeIcon('note', 26)}</span><div><h3>Práctica musical</h3><p>Práctica y técnica conectadas con el instrumento o la voz.</p></div></li>
+            <li><span class="courses-approach-icon">${homeIcon('growth', 26)}</span><div><h3>Seguimiento individual</h3><p>Atención personalizada durante tu proceso de aprendizaje.</p></div></li>
           </ul>
         </div>
         <figure class="courses-approach-figure"><img src="assets/community.png" alt="Fotografía ilustrativa de un profesor de guitarra acompañando a sus alumnos" loading="lazy"></figure>
@@ -105,7 +105,7 @@ window.prodigiosCoursesContent = () => {
       <div class="home-final-shade"></div>
       <div class="home-container home-final-content">
         ${homeIcon('note', 44)}
-        <h2 id="courses-final-title">Tu camino musical<br>empieza con una conversación.</h2>
+        <h2 id="courses-final-title">Horarios y disponibilidad</h2>
         <p>Cuéntanos qué te gustaría aprender. Te ayudaremos a elegir un curso y consultar horarios y disponibilidad.</p>
         ${homeButton('Escríbenos por WhatsApp', 'contacto.html#whatsapp', 'gold', 'whatsapp')}
       </div>

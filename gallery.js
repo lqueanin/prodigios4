@@ -31,7 +31,7 @@ window.prodigiosGalleryContent = () => `
     <div class="home-container gallery-hero-layout">
       <div class="gallery-hero-copy">
         <p class="home-eyebrow">GALERÍA · PRODIGIOS</p>
-        <h1 id="gallery-title">Momentos que<br><em>nos inspiran.</em></h1>
+        <h1 id="gallery-title">Galería de <em>fotografías</em></h1>
         <p>La concentración al practicar, una canción compartida y el encuentro con tu instrumento. La música también se descubre en estos pequeños momentos.</p>
         <a class="home-button home-button-gold" href="#momentos">Explora las imágenes <span class="home-button-arrow" aria-hidden="true">↓</span></a>
       </div>
@@ -48,7 +48,7 @@ window.prodigiosGalleryContent = () => `
 
   <section class="gallery-collection" id="momentos" aria-labelledby="gallery-collection-title">
     <div class="home-container">
-      <div class="gallery-collection-heading"><div><p class="home-eyebrow">EL MUNDO DE LA MÚSICA</p><h2 id="gallery-collection-title">Una mirada a<br><em>nuestro día a día.</em></h2></div><p>Explora las imágenes por tema.<br>Selecciona una fotografía para verla en detalle.</p></div>
+      <div class="gallery-collection-heading"><div><p class="home-eyebrow">COLECCIÓN</p><h2 id="gallery-collection-title">Fotografías por tema</h2></div><p>Explora las imágenes por tema.<br>Selecciona una fotografía para verla en detalle.</p></div>
       <div class="gallery-filter-bar"><div class="gallery-filters" role="group" aria-label="Filtrar imágenes">${Object.entries(galleryCategories).map(([key,label])=>`<button type="button" class="gallery-filter" data-photo-filter="${key}" aria-pressed="${key==='todos'}" aria-controls="gallery-photo-grid">${label}</button>`).join('')}</div><p id="gallery-results-count" role="status" aria-live="polite">${galleryPhotos.length} imágenes</p></div>
       <div class="gallery-photo-grid" id="gallery-photo-grid">
         ${galleryPhotos.map(photo=>`<button type="button" class="gallery-image-card${photo.feature?' gallery-image-feature':''}${photo.tall?' gallery-image-tall':''}" data-gallery-photo="${photo.id}" data-photo-category="${photo.category}" aria-label="Ampliar: ${photo.title}" aria-haspopup="dialog">${galleryPicture(photo,'grid')}<span class="gallery-card-shade"></span><span class="gallery-card-caption"><span>${galleryCategories[photo.category]}</span><strong>${photo.title}</strong></span><span class="gallery-expand-icon">${galleryIcon('expand')}</span></button>`).join('')}
@@ -57,7 +57,7 @@ window.prodigiosGalleryContent = () => `
     </div>
   </section>
 
-  <section class="home-final gallery-final" aria-labelledby="gallery-final-title"><img src="assets/final-cta.png" alt="Imagen ilustrativa de una partitura abierta junto a un piano" loading="lazy" decoding="async"><div class="home-final-shade"></div><div class="home-container home-final-content"><p class="home-eyebrow">TU PRÓXIMO PASO</p><h2 id="gallery-final-title">Encuentra el curso<br><em>que va contigo.</em></h2><p>Explora piano, guitarra, violín y canto. Si tienes dudas, te ayudamos a elegir por dónde comenzar.</p><div class="gallery-final-actions"><a class="home-button home-button-gold" href="cursos.html">Explorar cursos <span class="home-button-arrow" aria-hidden="true">→</span></a><a class="gallery-text-link" href="contacto.html#formulario">Consultar una clase <span aria-hidden="true">↗</span></a></div></div></section>
+  <section class="home-final gallery-final" aria-labelledby="gallery-final-title"><img src="assets/final-cta.png" alt="Imagen ilustrativa de una partitura abierta junto a un piano" loading="lazy" decoding="async"><div class="home-final-shade"></div><div class="home-container home-final-content"><p class="home-eyebrow">OFERTA ACADÉMICA</p><h2 id="gallery-final-title">Cursos de instrumento y canto</h2><p>Explora piano, guitarra, violín y canto. Si tienes dudas, te ayudamos a elegir por dónde comenzar.</p><div class="gallery-final-actions"><a class="home-button home-button-gold" href="cursos.html">Explorar cursos <span class="home-button-arrow" aria-hidden="true">→</span></a><a class="gallery-text-link" href="contacto.html#formulario">Consultar una clase <span aria-hidden="true">↗</span></a></div></div></section>
 
   <dialog class="gallery-lightbox" id="gallery-lightbox" aria-labelledby="gallery-lightbox-title"><div class="gallery-lightbox-inner"><header class="gallery-lightbox-header"><div><p class="home-eyebrow" id="gallery-lightbox-category"></p><h2 id="gallery-lightbox-title"></h2></div><button class="gallery-round-button" type="button" data-close-gallery aria-label="Cerrar imagen">${galleryIcon('close')}</button></header><div class="gallery-lightbox-photo" id="gallery-lightbox-photo"></div><div class="gallery-lightbox-controls"><button class="gallery-viewer-button" type="button" data-viewer-step="-1"><span class="gallery-arrow-left">${contactIcon('arrow',21)}</span><span>Anterior</span></button><span id="gallery-lightbox-status" role="status" aria-live="polite"></span><button class="gallery-viewer-button" type="button" data-viewer-step="1"><span>Siguiente</span>${contactIcon('arrow',21)}</button></div></div></dialog>`;
 
