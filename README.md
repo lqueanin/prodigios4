@@ -1,17 +1,22 @@
 # Academia de Música Prodigios
 
-Sitio web de la academia, publicado en https://lqueanin.github.io/prodigios4/.
+Sitio web de la academia, publicado con Cloudflare Pages desde la rama `main`.
 Está hecho con **Astro**: genera HTML estático real en cada página, con las mismas URL (`cursos.html`, `contacto.html`…).
 
 ## Uso
 
 ```bash
 npm install
-npm run dev      # http://localhost:4321/prodigios4/
+npm run dev      # http://localhost:4321
 npm run build    # genera dist/
 ```
 
-Cada push a `main` compila y publica el sitio con GitHub Actions (`.github/workflows/deploy.yml`).
+Cada push a `main` lo compila y publica Cloudflare Pages con esta configuración:
+
+- Preset: Astro
+- Comando de compilación: `npm run build`
+- Directorio de salida: `dist`
+- Versión de Node: la de `.node-version` (22)
 
 ## Estructura
 
