@@ -1,0 +1,48 @@
+---
+// Lista editorial del equipo: cada fila pesa lo mismo tenga o no fotografía publicada.
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import { docentes } from '../data/academia';
+---
+<ul class="docentes" role="list">
+  {docentes.map((d, i) => (
+    <li data-reveal style={`--i:${i}`}>
+      <a class="fila" href={`profesores.html#${d.id}`}>
+        <span class="avatar">
+          {d.foto
+            ? <Image src={d.foto} alt="" width={144} height={144} loading="lazy" />
+            : <span class="iniciales" aria-hidden="true">{d.iniciales}</span>}
+        </span>
+        <span class="area">{d.area}</span>
+        <span class="nombre">{d.nombre}</span>
+        <span class="ir"><Icono nombre="flecha" size={18} /></span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .docentes { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+  .docentes li { border-bottom: 1px solid var(--line); }
+  .fila {
+    display: grid; grid-template-columns: 72px 160px 1fr 48px; align-items: center; gap: 24px; padding: 18px 8px;
+    transition: background-color 300ms var(--ease-out), padding 400ms var(--ease-out);
+  }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; background: var(--cream); display: grid; place-items: center; }
+  .avatar :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; filter: grayscale(.25); transition: filter 400ms; }
+  .iniciales { font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--gold-text); }
+  .area { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
+  .nombre { font-size: clamp(22px, 2.4vw, 34px); font-weight: 720; letter-spacing: -.04em; line-height: 1.1; }
+  .ir { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); transition: background-color 300ms, border-color 300ms, transform 400ms var(--ease-out); }
+  .fila:hover { background: var(--cream); padding-inline: 20px; }
+  .fila:hover .avatar :global(img) { filter: none; }
+  .fila:hover .ir { background: var(--gold); border-color: var(--gold); transform: translateX(4px); }
+  @media (max-width: 760px) {
+    .fila { grid-template-columns: 56px 1fr 36px; grid-template-areas: 'a n i' 'a r i'; column-gap: 16px; row-gap: 2px; padding: 16px 0; }
+    .avatar { grid-area: a; width: 56px; height: 56px; }
+    .nombre { grid-area: n; font-size: 20px; }
+    .area { grid-area: r; font-size: 12px; }
+    .ir { grid-area: i; width: 36px; height: 36px; border: 0; }
+    .fila:hover { padding-inline: 0; background: none; }
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+// Los tres pasos del método, dispuestos como una melodía ascendente sobre un pentagrama.
+import Icono, { type NombreIcono } from './Icono.astro';
+import { metodo } from '../data/academia';
+const iconos: NombreIcono[] = ['oido', 'nota', 'escenario'];
+interface Props { oscuro?: boolean }
+const { oscuro = false } = Astro.props;
+const alturas = [4, 2, 0]; // línea del pentagrama donde se apoya cada nota (0 = arriba)
+---
+<div class:list={['metodo', { 'is-dark': oscuro }]} data-reveal="staff">
+  <div class="staff" aria-hidden="true">
+    {[0, 1, 2, 3, 4].map((n) => <span class="staff-line" style={`--n:${n}`}></span>)}
+    {metodo.map((_, i) => <span class="staff-note" style={`--i:${i}; --h:${alturas[i]}`}></span>)}
+  </div>
+  <ol class="steps" role="list">
+    {metodo.map((m, i) => (
+      <li style={`--i:${i}`}>
+        <span class="ico step-ico"><Icono nombre={iconos[i]} size={22} /></span>
+        <h3>{m.titulo}</h3>
+        <p>{m.texto}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .metodo { --gap: 14px; --lc: var(--ink); --tx: var(--muted); }
+  .metodo.is-dark { --lc: var(--white); --tx: var(--muted-dark); }
+  .staff { position: relative; height: calc(var(--gap) * 4 + 1px); margin-bottom: 40px; }
+  .staff-line {
+    position: absolute; left: 0; right: 0; top: calc(var(--n) * var(--gap)); height: 1px; background: var(--lc); opacity: .22;
+    transform-origin: left;
+  }
+  .staff-note {
+    position: absolute; top: calc(var(--h) * var(--gap) - 7px); left: calc(var(--i) * (100% + 48px) / 3);
+    width: 19px; height: 14px; border-radius: 50%; background: var(--gold); transform: rotate(-22deg);
+  }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; padding: 0; margin: 0; list-style: none; }
+  .step-ico { margin-bottom: 16px; }
+  .steps h3 { font-size: 26px; letter-spacing: -.04em; margin-bottom: 8px; }
+  .steps p { color: var(--tx); font-size: 16px; max-width: 30ch; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .metodo[data-reveal] { opacity: 1; transform: none; }
+    :global(.js) .metodo .staff-line { transform: scaleX(0); transition: transform 1100ms var(--ease-io); transition-delay: calc(var(--n) * 60ms); }
+    :global(.js) .metodo .staff-note { opacity: 0; scale: .4; transition: opacity 400ms var(--ease-out), scale 500ms cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(700ms + var(--i) * 180ms); }
+    :global(.js) .metodo .steps li { opacity: 0; transform: translateY(10px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: calc(800ms + var(--i) * 180ms); }
+    :global(.js) .metodo.is-in .staff-line { transform: none; }
+    :global(.js) .metodo.is-in .staff-note { opacity: 1; scale: 1; }
+    :global(.js) .metodo.is-in .steps li { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 760px) {
+    .staff { display: none; }
+    .steps { grid-template-columns: 1fr; gap: 0; }
+    .steps li { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; padding: 14px 0; }
+    .step-ico { grid-row: span 2; margin: 0; }
+  }
+</style>

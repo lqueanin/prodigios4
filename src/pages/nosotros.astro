@@ -1,0 +1,114 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Metodo from '../components/Metodo.astro';
+import Galeria from '../components/Galeria.astro';
+import Cierre from '../components/Cierre.astro';
+import { fotos, galeria, cursos } from '../data/academia';
+const violin = cursos.find((c) => c.id === 'violin')!;
+const actividades = ['violin-interpretacion', 'guitarra-detalle', 'voz-expresion'].map((id) => galeria.find((f) => f.id === id)!);
+---
+<Base pagina="nosotros" titulo="Nosotros" descripcion="Conoce Prodigios, una academia de música en Tacna. Clases presenciales de piano, guitarra, violín y canto con un acompañamiento cercano.">
+
+  <!-- Apertura: texto y fotografía juntos en la primera vista -->
+  <section class="apertura nos-apertura" aria-labelledby="titulo">
+    <div class="wrap nos-ap-grid">
+      <div class="nos-ap-copy">
+        <p class="kicker in">Nosotros · Prodigios</p>
+        <h1 id="titulo" class="in" style="--d:1">Sobre <em>Prodigios</em></h1>
+        <p class="lead in" style="--d:2">Somos Prodigios, una academia de música en Tacna. Acompañamos a niños, jóvenes y adultos a encontrar su sonido, con clases presenciales y atención cercana.</p>
+        <div class="apertura-actions in" style="--d:3">
+          <a class="btn" href="cursos.html">Explora los cursos<span class="btn-arrow"><Icono nombre="flecha" size={16} /></span></a>
+          <a class="link" href="#formacion">Conoce Prodigios <Icono nombre="abajo" size={16} /></a>
+        </div>
+      </div>
+      <div class="photo nos-ap-foto in" style="--d:2">
+        <Image src={fotos.comunidad} alt="Ensamble de guitarras de la academia durante una presentación" widths={[640, 960, 1400]} sizes="(min-width: 900px) 55vw, 100vw" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-cream" id="formacion" aria-labelledby="formacion-titulo">
+    <div class="wrap nos-formacion">
+      <div class="photo nos-form-foto" data-reveal="img">
+        <Image src={violin.foto} alt={violin.alt} widths={[400, 718]} sizes="(min-width: 900px) 38vw, 100vw" loading="lazy" style="object-position:55% 50%" />
+      </div>
+      <div class="nos-texto" data-reveal style="--i:1">
+        <p class="kicker">La academia</p>
+        <h2 id="formacion-titulo">Formación musical</h2>
+        <p class="nos-destacado">En Prodigios combinamos técnica, creatividad y práctica para acompañar cada proceso de aprendizaje. Partimos de lo que te gusta escuchar y de lo que quieres aprender a tocar o cantar.</p>
+        <p>Creemos en un ambiente cercano, donde preguntar, probar y volver a intentarlo forman parte de la clase. Un espacio para aprender a tu ritmo y disfrutar del camino.</p>
+        <ul class="nos-datos" role="list">
+          <li><span class="ico"><Icono nombre="personas" size={20} /></span><strong>Para todas las edades</strong><span>Niños, jóvenes y adultos.</span></li>
+          <li><span class="ico"><Icono nombre="nota" size={20} /></span><strong>Instrumentos y canto</strong><span>Piano, guitarra, violín y canto.</span></li>
+          <li><span class="ico"><Icono nombre="pin" size={20} /></span><strong>Sede en Tacna</strong><span>Clases de música presenciales.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-dark" aria-labelledby="metodo-titulo">
+    <div class="wrap">
+      <header class="head" data-reveal>
+        <div>
+          <p class="kicker">Clases presenciales</p>
+          <h2 id="metodo-titulo">Método de enseñanza</h2>
+          <p class="lead">La música se aprende, se comparte y se vive. Te acompañamos para que cada nueva técnica tenga sentido en la música que quieres hacer.</p>
+        </div>
+      </header>
+      <Metodo oscuro />
+      <a class="link nos-equipo" href="profesores.html">Conoce al equipo docente <Icono nombre="flecha" size={16} /></a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="actividades-titulo">
+    <div class="wrap">
+      <header class="head" data-reveal>
+        <div>
+          <p class="kicker">Práctica musical</p>
+          <h2 id="actividades-titulo">Actividades de la academia</h2>
+          <p class="lead">Una melodía al piano, un acorde de guitarra o tu propia voz. Cada encuentro es una oportunidad para descubrir cómo quieres hacer música.</p>
+        </div>
+        <div class="head-aside">
+          <a class="link" href="galeria.html">Explora la galería <Icono nombre="flecha" size={16} /></a>
+        </div>
+      </header>
+      <Galeria fotos={actividades} />
+    </div>
+  </section>
+
+  <Cierre kicker="Consultas" titulo="Orientación para elegir un <em>curso</em>" texto="Cuéntanos qué te gustaría aprender. Te ayudaremos a elegir el curso para ti o tu familia." />
+</Base>
+
+<style>
+  .nos-ap-grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .nos-ap-copy .lead { margin-top: 20px; }
+  .nos-ap-foto { aspect-ratio: 16 / 11; border-radius: 12px; }
+  .nos-ap-foto :global(img) { object-position: 60% 50%; }
+
+  .nos-formacion { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .nos-form-foto { aspect-ratio: 4 / 4.6; border-radius: 12px; }
+  .nos-texto { display: grid; gap: 18px; max-width: 640px; }
+  .nos-texto .kicker { margin-bottom: 0; }
+  .nos-texto p { color: var(--muted); }
+  .nos-destacado { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; letter-spacing: -.01em; color: var(--ink) !important; font-weight: 500; }
+  .nos-datos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0; margin: 10px 0 0; list-style: none; }
+  .nos-datos li {
+    display: grid; gap: 4px; padding: 16px 18px; border-radius: 10px; background: var(--white);
+    transition: transform 300ms var(--ease-out), box-shadow 300ms;
+  }
+  .nos-datos li:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -24px rgb(9 10 9 / .4); }
+  .nos-datos .ico { width: 40px; height: 40px; margin-bottom: 8px; }
+  .nos-datos strong { font-size: 15px; letter-spacing: -.01em; }
+  .nos-datos span:not(.ico) { font-size: 14px; color: var(--muted); }
+  .nos-equipo { margin-top: 56px; }
+  .nos-aside { display: grid; gap: 16px; justify-items: start; }
+  @media (max-width: 900px) {
+    .nos-ap-grid, .nos-formacion { grid-template-columns: 1fr; }
+    .nos-form-foto { aspect-ratio: 4 / 3; }
+    .nos-datos { grid-template-columns: 1fr; }
+    .nos-datos li { grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 0; align-items: center; }
+    .nos-datos .ico { grid-row: span 2; margin: 0; }
+  }
+</style>

@@ -1,0 +1,181 @@
+---
+// Selector de instrumento: los nombres grandes funcionan como pestañas y el curso elegido
+// se muestra como foto + ficha lado a lado, de modo que todo entra en una sola pantalla.
+// Sin JS se muestran los 4 cursos uno tras otro.
+import { Image } from 'astro:assets';
+import Icono from './Icono.astro';
+import { cursos, whatsapp } from '../data/academia';
+interface Props { completo?: boolean }
+const { completo = false } = Astro.props;
+---
+<div class:list={['selector', { 'is-completo': completo }]} data-selector>
+  <div class="tabs" role="tablist" aria-label="Elegir un curso" data-reveal>
+    {cursos.map((c, i) => (
+      <button type="button" role="tab" class="tab" id={`tab-${c.id}`} aria-controls={`curso-${c.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-tab={c.id}>
+        {c.titulo}
+      </button>
+    ))}
+  </div>
+
+  <div class="panels" data-reveal style="--i:1">
+    {cursos.map((c, i) => (
+      <article class:list={['panel', { 'is-active': i === 0 }]} id={`curso-${c.id}`} role="tabpanel" aria-labelledby={`tab-${c.id}`} data-panel={c.id}>
+        <div class="photo panel-photo">
+          <Image src={c.foto} alt={c.alt} widths={[360, 540, 718]} sizes="(min-width: 960px) 52vw, 100vw"
+            loading={i === 0 ? 'eager' : 'lazy'} style={`object-position:${c.posicion ?? 'center'}`} />
+        </div>
+
+        <div class="ficha">
+          <p class="ficha-lema">{c.lema}</p>
+          <h3 class="ficha-titulo">{c.titulo}</h3>
+          <p class="ficha-desc">{c.descripcion}</p>
+          <ul class="chips-info" role="list" aria-label="Datos del curso">
+            <li><Icono nombre="personas" size={16} />{c.publico}</li>
+            <li><Icono nombre="progreso" size={16} />{c.nivel}</li>
+          </ul>
+
+          <div class="ficha-aprende">
+            <p class="ficha-sub">Qué aprenderás</p>
+            {completo ? (
+              <ol class="lecciones" role="list">
+                {c.lecciones.map((l) => <li><span aria-hidden="true"><Icono nombre="nota" size={14} /></span>{l}</li>)}
+              </ol>
+            ) : (
+              <p class="ficha-aprende-txt">{c.aprendizaje}.</p>
+            )}
+          </div>
+
+          <div class="ficha-actions">
+            <a class="btn" href={whatsapp(`Hola, quisiera información sobre el curso de ${c.titulo}, sus horarios y disponibilidad.`)} target="_blank" rel="noopener noreferrer">
+              <Icono nombre="whatsapp" size={18} />Consultar {c.titulo.toLowerCase()}
+            </a>
+            {completo
+              ? <a class="link" href="profesores.html">Ver profesores <Icono nombre="flecha" size={16} /></a>
+              : <a class="link" href={`cursos.html#${c.id}`}>Ver programa <Icono nombre="flecha" size={16} /></a>}
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  /* Pestañas verticales a la izquierda; el curso elegido a la derecha en un solo bloque rectangular */
+  .selector { display: grid; grid-template-columns: minmax(200px, 3fr) 9fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+
+  .tabs { display: grid; align-content: center; gap: 14px; }
+  .tab {
+    position: relative; display: block; width: fit-content; padding: 6px 0 12px; text-align: left;
+    font-size: clamp(36px, 4vw, 60px); font-weight: 760; letter-spacing: -.055em; line-height: 1;
+    color: color-mix(in srgb, var(--ink) 28%, transparent); transition: color 300ms var(--ease-out), transform 400ms var(--ease-out);
+  }
+  .tab::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 4px; height: 4px; border-radius: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform 500ms var(--ease-out);
+  }
+  .tab:hover { color: color-mix(in srgb, var(--ink) 56%, transparent); transform: translateX(4px); }
+  .tab[aria-selected='true'] { color: var(--ink); transform: none; }
+  .tab[aria-selected='true']::after { transform: scaleX(1); }
+
+  .panels { display: grid; }
+  .panel {
+    grid-area: 1 / 1; display: grid; grid-template-columns: 5fr 6fr; align-items: stretch;
+    border-radius: 16px; overflow: hidden; background: var(--white); box-shadow: 0 30px 60px -44px rgb(9 10 9 / .45);
+    scroll-margin-top: calc(var(--header-h) + 24px);
+  }
+  .panel-photo { border-radius: 0; min-height: 100%; }
+  .panel-photo :global(img) { position: absolute; inset: 0; transition: transform 1200ms var(--ease-out); }
+
+  .ficha { display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 2.6vw, 36px); }
+  .ficha-lema { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
+  .ficha-titulo { font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.045em; line-height: 1; }
+  .ficha-desc { color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .ficha-aprende { margin-top: 4px; padding: 14px 16px; border-radius: 12px; background: var(--paper); }
+  .ficha-sub { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .ficha-aprende-txt { font-size: 15px; color: var(--muted); }
+  .lecciones { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+  .lecciones li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: center; font-size: 15px; line-height: 1.4; }
+  .lecciones span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: var(--ink); }
+  .ficha-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
+  .ficha-actions .btn, .ficha-actions .link { min-height: 46px; font-size: 14px; }
+  .ficha-actions .btn { padding: 0 20px; }
+
+  /* Con JS: pestañas con fundido cruzado */
+  :global(.js) .panel { opacity: 0; visibility: hidden; transition: opacity 420ms var(--ease-out), visibility 0s 420ms; }
+  :global(.js) .panel.is-active { opacity: 1; visibility: visible; transition: opacity 520ms var(--ease-out) 60ms, visibility 0s; }
+  :global(.js) .panel:not(.is-active) .panel-photo :global(img) { transform: scale(1.05); }
+  :global(.js) .panel .ficha > * { transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out); }
+  :global(.js) .panel:not(.is-active) .ficha > * { opacity: 0; transform: translateY(8px); }
+  :global(.js) .panel.is-active .ficha > :nth-child(2) { transition-delay: 60ms; }
+  :global(.js) .panel.is-active .ficha > :nth-child(3) { transition-delay: 100ms; }
+  :global(.js) .panel.is-active .ficha > :nth-child(n + 4) { transition-delay: 140ms; }
+  :global(html:not(.js)) .tabs { display: none; }
+  :global(html:not(.js)) .panels { gap: 32px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .panel, :global(.js) .panel.is-active, :global(.js) .panel .ficha > * { transition: none; }
+    .panel-photo :global(img) { transition: none; transform: none !important; }
+  }
+
+  @media (max-width: 1100px) {
+    .selector { grid-template-columns: 1fr; gap: 18px; }
+    .tabs {
+      display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter); scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { scroll-snap-align: start; flex: none; font-size: clamp(34px, 8vw, 52px); }
+    .tab:hover { transform: none; }
+  }
+  @media (max-width: 760px) {
+    .panel { grid-template-columns: 1fr; }
+    .panel-photo { min-height: 0; aspect-ratio: 4 / 3; }
+    .ficha-titulo { display: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-selector]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const reducido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const activar = (id: string, enfocar = false) => {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === id;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on) {
+          if (enfocar) t.focus({ preventScroll: true });
+          // Solo desplaza la fila de pestañas en horizontal (móvil), nunca la página.
+          const fila = t.parentElement!;
+          if (fila.scrollWidth > fila.clientWidth) fila.scrollTo({ left: t.offsetLeft - 20, behavior: reducido() ? 'auto' : 'smooth' });
+        }
+      });
+      panels.forEach((p) => {
+        const on = p.dataset.panel === id;
+        p.classList.toggle('is-active', on);
+        p.inert = !on;
+      });
+    };
+    panels.forEach((p, i) => (p.inert = i !== 0));
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => activar(t.dataset.tab!));
+      t.addEventListener('keydown', (e) => {
+        const mapa: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(e.key in mapa)) return;
+        e.preventDefault();
+        activar(tabs[(mapa[e.key] + tabs.length) % tabs.length].dataset.tab!, true);
+      });
+    });
+    const desdeHash = () => {
+      const id = location.hash.slice(1);
+      if (tabs.some((t) => t.dataset.tab === id)) activar(id);
+    };
+    desdeHash();
+    if (tabs.some((t) => t.dataset.tab === location.hash.slice(1))) {
+      requestAnimationFrame(() => root.scrollIntoView({ block: 'start' }));
+    }
+    addEventListener('hashchange', desdeHash);
+  });
+</script>
