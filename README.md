@@ -1,6 +1,6 @@
 # Academia de Música Prodigios
 
-Sitio web de la academia, publicado con Cloudflare Pages desde la rama `main`.
+Sitio web de la academia, publicado en Cloudflare desde la rama `main`.
 Está hecho con **Astro**: genera HTML estático real en cada página, con las mismas URL (`cursos.html`, `contacto.html`…).
 
 ## Uso
@@ -11,11 +11,10 @@ npm run dev      # http://localhost:4321
 npm run build    # genera dist/
 ```
 
-Cada push a `main` lo compila y publica Cloudflare Pages con esta configuración:
+Cada push a `main` lo compila y publica Cloudflare en el Worker `prodigios4`:
 
-- Preset: Astro
 - Comando de compilación: `npm run build`
-- Directorio de salida: `dist`
+- Comando de despliegue: `npx wrangler deploy`, que sube `dist/` según `wrangler.jsonc`
 - Versión de Node: la de `.node-version` (22)
 
 ## Estructura

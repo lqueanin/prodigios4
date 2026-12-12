@@ -1,0 +1,8 @@
+// Cloudflare Workers: después de `npm run build`, publica el sitio estático de dist/.
+{
+  "name": "prodigios4",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "directory": "./dist"
+  }
+}
