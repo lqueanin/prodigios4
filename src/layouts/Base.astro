@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icono from '../components/Icono.astro';
+import { whatsapp } from '../data/academia';
+
+interface Props { titulo: string; descripcion: string; pagina: string }
+const { titulo, descripcion, pagina } = Astro.props;
+const tituloCompleto = pagina === 'inicio' ? 'Academia de Música Prodigios · Clases de música en Tacna' : `${titulo} · Academia de Música Prodigios`;
+import manropeUrl from '../assets/fonts/manrope.ttf?url';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090A09" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="preload" href={manropeUrl} as="font" type="font/ttf" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'MusicSchool', name: 'Academia de Música Prodigios',
+      address: { '@type': 'PostalAddress', streetAddress: 'Brasil 1318', addressLocality: 'Tacna', addressCountry: 'PE' },
+      telephone: '+51995522159', sameAs: ['https://www.facebook.com/AcademiadeMusicaProdigios', 'https://www.tiktok.com/@prodigios.academi']
+    })} />
+  </head>
+  <body id="top" data-pagina={pagina}>
+    <a class="skip" href="#contenido">Ir al contenido</a>
+    <Header actual={pagina} />
+    <main id="contenido"><slot /></main>
+    <Footer />
+
+    <a class="wa-float" href={whatsapp()} target="_blank" rel="noopener noreferrer" data-wa-float aria-label="Escríbenos por WhatsApp">
+      <Icono nombre="whatsapp" size={24} /><span>Consultar horarios</span>
+    </a>
+
+    <style is:global>
+      .wa-float {
+        position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
+        display: none; align-items: center; gap: 10px; height: 54px; padding: 0 20px 0 16px; border-radius: 999px;
+        background: var(--gold); color: var(--ink); font-weight: 700; font-size: 15px;
+        box-shadow: 0 14px 34px -12px rgb(9 10 9 / .55);
+        transform: translateY(140%); transition: transform 420ms var(--ease-out);
+      }
+      .wa-float.is-visible { transform: none; }
+      @media (max-width: 720px) { .wa-float { display: inline-flex; } }
+      body[data-pagina="contacto"] .wa-float { display: none; }
+    </style>
+
+    <script>
+      // Revelado sutil al entrar en pantalla (desactivado con movimiento reducido vía CSS).
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Botón flotante de WhatsApp en móvil: aparece tras la primera pantalla y se oculta sobre el cierre y el pie.
+      const wa = document.querySelector('[data-wa-float]');
+      const hidesWa = document.querySelectorAll('[data-hide-wa], footer');
+      const seen = new Set<Element>();
+      const update = () => wa?.classList.toggle('is-visible', scrollY > innerHeight * 0.7 && seen.size === 0);
+      const io2 = new IntersectionObserver((entries) => {
+        for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+        update();
+      });
+      hidesWa.forEach((el) => io2.observe(el));
+      addEventListener('scroll', update, { passive: true });
+    </script>
+  </body>
+</html>

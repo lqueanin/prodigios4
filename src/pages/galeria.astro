@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Galeria from '../components/Galeria.astro';
+import Cierre from '../components/Cierre.astro';
+import { galeria } from '../data/academia';
+---
+<Base pagina="galeria" titulo="Galería" descripcion="Fotografías de clases, prácticas y presentaciones de la Academia de Música Prodigios en Tacna.">
+
+  <!-- La galería empieza de inmediato: las fotos son el contenido -->
+  <section class="apertura gal-apertura" aria-labelledby="titulo">
+    <div class="wrap apertura-grid">
+      <p class="kicker in">Galería · Prodigios</p>
+      <h1 id="titulo" class="in" style="--d:1">Galería de <em>fotografías</em></h1>
+      <p class="lead in" style="--d:2">La concentración al practicar, una canción compartida y el encuentro con tu instrumento. La música también se descubre en estos pequeños momentos.</p>
+    </div>
+  </section>
+
+  <section class="gal" aria-label="Fotografías por tema">
+    <div class="wrap">
+      <Galeria fotos={galeria} filtros />
+    </div>
+  </section>
+
+  <Cierre kicker="Oferta académica" titulo="Cursos de instrumento y <em>canto</em>" texto="Explora piano, guitarra, violín y canto. Si tienes dudas, te ayudamos a elegir por dónde comenzar." />
+</Base>
+
+<style>
+  .gal-apertura { padding-bottom: 40px; }
+  .gal { padding-bottom: clamp(88px, 11vw, 160px); }
+</style>

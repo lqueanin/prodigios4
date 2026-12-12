@@ -1,0 +1,49 @@
+---
+import Icono from './Icono.astro';
+import { paginas, cursos, contacto, whatsapp } from '../data/academia';
+---
+<footer class="footer on-dark">
+  <div class="wrap footer-top">
+    <div class="footer-brand">
+      <a class="footer-logo" href="index.html" aria-label="Academia de Música Prodigios, ir al inicio">
+        <Icono nombre="nota" size={28} /><span>PRODIGIOS</span>
+      </a>
+      <p>Clases presenciales de piano, guitarra, violín y canto para niños, jóvenes y adultos en Tacna.</p>
+    </div>
+    <nav aria-label="Páginas">
+      <h2>Navegación</h2>
+      {paginas.map((p) => <a href={p.href}>{p.label}</a>)}
+    </nav>
+    <nav aria-label="Cursos">
+      <h2>Cursos</h2>
+      {cursos.map((c) => <a href={`cursos.html#${c.id}`}>{c.titulo}</a>)}
+    </nav>
+    <div>
+      <h2>Contacto</h2>
+      <a href={contacto.maps} target="_blank" rel="noopener noreferrer">{contacto.direccion}</a>
+      <a href={whatsapp()} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+      <a href="contacto.html#formulario">Formulario de contacto</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© Academia de Música Prodigios</span>
+    <span>
+      <a href={contacto.facebook} target="_blank" rel="noopener noreferrer">Facebook</a> ·
+      <a href={contacto.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+    </span>
+    <a href="#top">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-top: 88px; border-top: 1px solid var(--line-dark); }
+  .footer-top { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 48px; padding-bottom: 64px; }
+  .footer-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-weight: 800; font-size: 22px; letter-spacing: -.05em; margin-bottom: 18px; }
+  .footer-brand p { max-width: 34ch; font-size: 15px; }
+  h2 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-dark); margin-bottom: 18px; }
+  nav a, div > a { display: block; width: fit-content; padding: 5px 0; font-size: 15px; color: var(--white); opacity: .86; transition: opacity 200ms, color 200ms; }
+  nav a:hover, div > a:hover { opacity: 1; color: var(--gold); }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 24px 32px; border-top: 1px solid var(--line-dark); font-size: 13px; color: var(--muted-dark); }
+  .footer-bottom a:hover { color: var(--gold); }
+  @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+</style>
