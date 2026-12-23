@@ -103,6 +103,8 @@ p { text-wrap: pretty; }
 .on-dark { background: var(--ink); color: var(--white); }
 .on-cream { background: var(--cream); }
 
+@media (max-width: 640px) { .section { padding-block: 44px 56px; } }
+
 /* ---------- Botones ---------- */
 .btn {
   --bg: var(--gold); --fg: var(--ink);
@@ -112,9 +114,7 @@ p { text-wrap: pretty; }
   transition: background-color 220ms var(--ease-out), transform 160ms var(--ease-out), box-shadow 220ms var(--ease-out);
 }
 .btn svg { flex: none; }
-.btn .btn-arrow { transition: transform 260ms var(--ease-out); }
 .btn:hover { background: var(--gold-soft); box-shadow: 0 10px 30px -14px rgb(244 198 45 / .7); }
-.btn:hover .btn-arrow { transform: translateX(4px); }
 .btn:active { transform: scale(.98); }
 .btn-ink { --bg: var(--ink); --fg: var(--white); }
 .btn-ink:hover { background: var(--ink-3); box-shadow: none; }
@@ -158,6 +158,10 @@ p { text-wrap: pretty; }
 .apertura h1 em { color: var(--gold-text); }
 .apertura .lead { font-size: clamp(17px, 1.2vw, 19px); margin-top: 18px; max-width: 58ch; }
 .apertura-actions { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 28px; }
+@media (max-width: 640px) {
+  .apertura-actions { flex-wrap: nowrap; gap: 8px; }
+  .apertura-actions .btn, .apertura-actions .link { min-height: 46px; padding: 0 clamp(12px, 4.4vw, 20px); font-size: clamp(13px, 3.7vw, 15px); }
+}
 @media (prefers-reduced-motion: no-preference) {
   .apertura .in { animation: apertura-in 900ms var(--ease-out) both; animation-delay: calc(80ms + var(--d, 0) * 90ms); }
 }

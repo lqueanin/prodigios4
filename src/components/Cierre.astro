@@ -17,7 +17,7 @@ const { titulo, texto, kicker = 'Consultas' } = Astro.props;
       <h2 id="cierre-titulo" set:html={titulo} />
       <p class="lead">{texto}</p>
       <div class="cierre-actions">
-        <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} />Escríbenos por WhatsApp<span class="btn-arrow"><Icono nombre="flecha" size={16} /></span></a>
+        <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} /><span>Escríbenos<span class="btn-resto"> por WhatsApp</span></span></a>
         <a class="link" href="contacto.html#formulario">Usar el formulario</a>
       </div>
       <a class="cierre-lugar" href={contacto.maps} target="_blank" rel="noopener noreferrer" data-reveal style="--i:2">
@@ -61,5 +61,11 @@ const { titulo, texto, kicker = 'Consultas' } = Astro.props;
     .cierre-copy { max-width: none; }
     .cierre-foto { inset: 0; }
     .cierre-foto::after { background: linear-gradient(180deg, rgb(9 10 9 / .7), var(--ink) 75%); }
+  }
+  @media (max-width: 640px) {
+    .cierre-actions { flex-wrap: nowrap; gap: 8px; margin-top: 28px; }
+    .cierre-actions .btn, .cierre-actions .link { min-height: 46px; padding: 0 clamp(10px, 3.6vw, 18px); font-size: clamp(12px, 3.6vw, 15px); }
+    .cierre-actions .btn { gap: 8px; }
+    .btn-resto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
 </style>

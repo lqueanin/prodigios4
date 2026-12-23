@@ -51,8 +51,8 @@ const { completo = false } = Astro.props;
               <Icono nombre="whatsapp" size={18} />Consultar {c.titulo.toLowerCase()}
             </a>
             {completo
-              ? <a class="link" href="profesores.html">Ver profesores <Icono nombre="flecha" size={16} /></a>
-              : <a class="link" href={`cursos.html#${c.id}`}>Ver programa <Icono nombre="flecha" size={16} /></a>}
+              ? <a class="link" href="profesores.html">Ver profesores</a>
+              : <a class="link" href={`cursos.html#${c.id}`}>Ver programa</a>}
           </div>
         </div>
       </article>
@@ -121,7 +121,7 @@ const { completo = false } = Astro.props;
   @media (max-width: 1100px) {
     .selector { grid-template-columns: 1fr; gap: 18px; }
     .tabs {
-      display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+      display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
       margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter); scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
@@ -133,6 +133,13 @@ const { completo = false } = Astro.props;
     .panel-photo { min-height: 0; aspect-ratio: 4 / 3; }
     .ficha-titulo { display: none; }
   }
+  @media (max-width: 640px) {
+    .ficha { padding: 20px 16px; }
+    .ficha-actions { flex-wrap: nowrap; gap: 8px; }
+    .ficha-actions .btn, .ficha-actions .link { min-height: 44px; padding: 0 clamp(10px, 3.6vw, 18px); font-size: clamp(12px, 3.5vw, 14px); }
+    .ficha-actions .btn { gap: 6px; }
+  }
+  @media (max-width: 350px) { .ficha-actions .btn :global(svg) { display: none; } }
 </style>
 
 <script>

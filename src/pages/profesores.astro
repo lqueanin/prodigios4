@@ -45,7 +45,7 @@ const apoyo: [string, string, NombreIcono][] = [
                 </details>
               )}
               {d.curso && (
-                <a class="link perfil-btn" href={`cursos.html#${d.curso}`}>Ver curso de {d.area.toLowerCase()} <Icono nombre="flecha" size={16} /></a>
+                <a class="link perfil-btn" href={`cursos.html#${d.curso}`}>Ver curso de {d.area.toLowerCase()}</a>
               )}
             </div>
           </article>
@@ -60,7 +60,7 @@ const apoyo: [string, string, NombreIcono][] = [
         <p class="kicker">Enseñanza</p>
         <h2 id="apoyo-titulo">Seguimiento del aprendizaje</h2>
         <p class="lead apoyo-lead">Aprender lleva práctica y tiempo. En Prodigios trabajamos contigo para que entiendas lo que tocas, disfrutes del proceso y avances con confianza.</p>
-        <a class="btn btn-ink" href="contacto.html#formulario">Consulta tu próxima clase<span class="btn-arrow"><Icono nombre="flecha" size={16} /></span></a>
+        <a class="btn btn-ink" href="contacto.html#formulario">Consulta tu próxima clase</a>
       </div>
       <ol class="apoyo-list" role="list">
         {apoyo.map(([t, d, ic], i) => (
@@ -156,6 +156,7 @@ const apoyo: [string, string, NombreIcono][] = [
     .perfil h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 22px; }
     .perfil-foto { grid-column: 1; grid-row: 1; }
     .perfil-texto > p, .perfil-exp, .perfil-btn { grid-column: 1 / -1; }
+    .perfil-btn { justify-self: start; padding: 0 20px; }
     .monograma b { font-size: 34px; }
     .monograma :global(svg) { display: none; }
     .perfil-exp li { grid-template-columns: 1fr; gap: 2px; }

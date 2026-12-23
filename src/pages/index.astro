@@ -26,8 +26,8 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
         <h1 id="hero-titulo" class="hero-in" style="--d:1">Academia de Música <em>Prodigios</em></h1>
         <p class="lead hero-in" style="--d:2">Clases de música presenciales con profesores especializados, en un ambiente cercano, creativo y motivador.</p>
         <div class="hero-actions hero-in" style="--d:3">
-          <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} />Escríbenos por WhatsApp<span class="btn-arrow"><Icono nombre="flecha" size={16} /></span></a>
-          <a class="link" href="#cursos">Conoce nuestros cursos <Icono nombre="abajo" size={16} /></a>
+          <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} /><span>Escríbenos<span class="btn-resto"> por WhatsApp</span></span></a>
+          <a class="link" href="#cursos">Conoce nuestros cursos</a>
         </div>
         <ul class="hero-facts hero-in" style="--d:4" role="list">
           <li>Niños, jóvenes y adultos</li>
@@ -62,7 +62,7 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
         <p class="kicker">Nosotros</p>
         <h2 id="academia-titulo">La academia</h2>
         <p class="lead">En Prodigios acompañamos a nuestros alumnos en su desarrollo musical, combinando técnica, creatividad y pasión en un ambiente cercano y motivador.</p>
-        <a class="link" href="nosotros.html">Conoce nuestra historia <Icono nombre="flecha" size={16} /></a>
+        <a class="link" href="nosotros.html">Conoce nuestra historia</a>
       </div>
     </div>
     <div class="wrap academia-metodo">
@@ -78,7 +78,7 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
         <p class="kicker">Nuestros profesores</p>
         <h2 id="docentes-titulo">Equipo docente</h2>
         <p class="lead">Conoce a quienes te acompañarán en tu aprendizaje musical.</p>
-        <a class="link" href="profesores.html">Ver todos los profesores <Icono nombre="flecha" size={16} /></a>
+        <a class="link" href="profesores.html">Ver todos los profesores</a>
       </header>
       <Docentes />
     </div>
@@ -94,7 +94,7 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
           <p class="lead">Presentaciones, clases y actividades de nuestra comunidad.</p>
         </div>
         <div class="head-aside">
-          <a class="link" href="galeria.html">Ver galería <Icono nombre="flecha" size={16} /></a>
+          <a class="link" href="galeria.html">Ver galería</a>
         </div>
       </header>
       <Galeria fotos={fotosInicio} />
@@ -160,7 +160,7 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
   .metodo-titulo { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 40px; }
   @media (max-width: 900px) {
     .academia-grid { grid-template-columns: 1fr; padding-right: 0; }
-    .academia-foto { margin-right: var(--gutter); aspect-ratio: 4 / 3; }
+    .academia-foto { margin-inline: var(--gutter); aspect-ratio: 4 / 3; border-radius: 12px; }
     .academia-copy { padding-inline: var(--gutter); }
   }
 
@@ -169,4 +169,16 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
   .docentes-head { position: sticky; top: calc(var(--header-h) + 32px); display: grid; gap: 20px; justify-items: start; }
   .docentes-head .kicker { margin-bottom: 0; }
   @media (max-width: 900px) { .docentes-grid { grid-template-columns: 1fr; } .docentes-head { position: static; } }
+
+  /* ---------- Móvil: los dos botones en una sola línea ---------- */
+  @media (max-width: 640px) {
+    .hero-grid { padding-bottom: 44px; }
+    .hero-actions { flex-wrap: nowrap; gap: 8px; margin-top: 28px; }
+    .hero-actions .btn, .hero-actions .link { min-height: 46px; padding: 0 clamp(10px, 3.6vw, 18px); font-size: clamp(12px, 3.6vw, 15px); }
+    .hero-actions .btn { gap: 8px; }
+    /* El ícono ya dice WhatsApp; el texto completo sigue disponible para lectores de pantalla */
+    .btn-resto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .hero-facts { margin-top: 28px; }
+    .academia { padding-block: 44px 56px; }
+  }
 </style>
