@@ -3,20 +3,18 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import SelectorCursos from '../components/SelectorCursos.astro';
-import Metodo from '../components/Metodo.astro';
 import Docentes from '../components/Docentes.astro';
 import Galeria from '../components/Galeria.astro';
+import Testimonios from '../components/Testimonios.astro';
+import Acordeon from '../components/Acordeon.astro';
 import Cierre from '../components/Cierre.astro';
-import { fotos, galeria, whatsapp } from '../data/academia';
+import { fotos, galeria, preguntasInicio, whatsapp } from '../data/academia';
 const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin-interpretacion', 'piano-detalle', 'partituras'].map((id) => galeria.find((f) => f.id === id)!);
 ---
-<Base pagina="inicio" titulo="Inicio" descripcion="Academia de Música Prodigios en Tacna. Clases presenciales de piano, guitarra, violín y canto para niños, jóvenes y adultos.">
+<Base pagina="inicio" titulo="Inicio" descripcion="Academia de Música Prodigios en Tacna. Clases presenciales de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto para niños, jóvenes y adultos.">
 
   <!-- 1 · Hero: la foto real de los alumnos es la prueba; el texto la acompaña -->
   <section class="hero on-dark" aria-labelledby="hero-titulo">
-    <svg class="hero-staff" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 40">
-      {[0, 1, 2, 3, 4].map((n) => <line x1="0" x2="100" y1={n * 10} y2={n * 10} style={`--n:${n}`} pathLength="1" />)}
-    </svg>
     <div class="hero-foto">
       <Image src={fotos.heroViolin} alt="Alumnos de violín de la academia tocando juntos en el aula" widths={[640, 960, 1280, 1916]} sizes="(min-width: 900px) 60vw, 100vw" loading="eager" fetchpriority="high" />
     </div>
@@ -31,28 +29,28 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
         </div>
         <ul class="hero-facts hero-in" style="--d:4" role="list">
           <li>Niños, jóvenes y adultos</li>
-          <li>Piano, guitarra, violín y canto</li>
+          <li>Piano, guitarra, violín, canto y más</li>
           <li>Brasil 1318, Tacna</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 2 · Cursos: selector en lugar de 4 tarjetas + modal -->
+  <!-- 2 · Cursos: selector en lugar de tarjetas + modal -->
   <section class="section" id="cursos" aria-labelledby="cursos-titulo">
     <div class="wrap">
       <header class="head" data-reveal>
         <div>
           <p class="kicker">Nuestros cursos</p>
           <h2 id="cursos-titulo">Clases de instrumento y <em>canto</em></h2>
-          <p class="lead">Ofrecemos clases de música para todas las edades y niveles, con un enfoque práctico y personalizado.</p>
+          <p class="lead">Ofrecemos clases de música para todas las edades y niveles, en grupo y con atención al avance de cada alumno.</p>
         </div>
       </header>
       <SelectorCursos />
     </div>
   </section>
 
-  <!-- 3 · La academia + forma de enseñar (antes: dos secciones y una franja de íconos) -->
+  <!-- 3 · La academia (los pasos del método se explican solo en Nosotros) -->
   <section class="section on-cream academia" aria-labelledby="academia-titulo">
     <div class="academia-grid">
       <div class="photo academia-foto" data-reveal="img">
@@ -62,12 +60,8 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
         <p class="kicker">Nosotros</p>
         <h2 id="academia-titulo">La academia</h2>
         <p class="lead">En Prodigios acompañamos a nuestros alumnos en su desarrollo musical, combinando técnica, creatividad y pasión en un ambiente cercano y motivador.</p>
-        <a class="link" href="nosotros.html">Conoce nuestra historia</a>
+        <a class="link" href="nosotros.html">Conoce la academia</a>
       </div>
-    </div>
-    <div class="wrap academia-metodo">
-      <h3 class="metodo-titulo" data-reveal>Nuestra forma de enseñar</h3>
-      <Metodo />
     </div>
   </section>
 
@@ -101,8 +95,22 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
     </div>
   </section>
 
-  <!-- 6 · Cierre -->
-  <Cierre titulo="Información sobre los <em>cursos</em>" texto="Escríbenos y te ayudaremos a encontrar el curso ideal para ti o tu familia." />
+  <!-- 6 · Testimonios -->
+  <Testimonios />
+
+  <!-- 7 · Preguntas frecuentes -->
+  <section class="section" aria-labelledby="faq-titulo">
+    <div class="wrap faq-grid">
+      <div data-reveal>
+        <p class="kicker">Antes de empezar</p>
+        <h2 id="faq-titulo">Preguntas frecuentes</h2>
+      </div>
+      <Acordeon preguntas={preguntasInicio} />
+    </div>
+  </section>
+
+  <!-- 8 · Cierre con consulta rápida -->
+  <Cierre formulario titulo="Información sobre los <em>cursos</em>" texto="Escríbenos y te ayudaremos a encontrar el curso ideal para ti o tu familia." />
 </Base>
 
 <style>
@@ -112,10 +120,10 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
     position: absolute; top: 0; right: 0; bottom: 0; width: 52%; z-index: -1;
     border-top-left-radius: min(26vw, 380px); overflow: hidden;
   }
-  .hero-foto :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 76% 50%; }
+  /* La foto se corta siempre al 70,5 % de su ancho: justo antes del enfriador de aire que sale a la derecha.
+     El desplazamiento es el 29,5 % restante, y el ancho mínimo (100 / 70,5) evita que quede un hueco. */
+  .hero-foto :global(img) { position: absolute; top: 0; right: 0; width: auto; height: 100%; min-width: 141.9%; max-width: none; translate: 29.5% 0; object-fit: cover; }
   .hero-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(9 10 9 / .35), transparent 35%); }
-  .hero-staff { position: absolute; left: 0; right: 0; top: 50%; width: 100%; height: 72px; translate: 0 -10%; z-index: -2; overflow: visible; }
-  .hero-staff line { stroke: var(--gold); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .16; }
   .hero-grid { padding-block: 72px 88px; }
   /* El texto y los botones se quedan en la parte negra, sin pisar la foto */
   .hero-copy { max-width: min(640px, calc(48vw - var(--gutter) - 40px)); }
@@ -129,18 +137,15 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
     .hero-in { animation: sube 900ms var(--ease-out) both; animation-delay: calc(150ms + var(--d) * 90ms); }
     .hero-foto { animation: telon 1300ms var(--ease-io) both; }
     .hero-foto :global(img) { animation: acerca 2200ms var(--ease-out) both; }
-    .hero-staff line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: traza 1600ms var(--ease-io) forwards; animation-delay: calc(400ms + var(--n) * 90ms); }
   }
   @keyframes sube { from { opacity: 0; transform: translateY(18px); } }
   @keyframes telon { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
   @keyframes acerca { from { scale: 1.08; } }
-  @keyframes traza { to { stroke-dashoffset: 0; } }
 
   @media (max-width: 900px) {
     .hero { display: block; min-height: 0; }
     .hero-foto { position: relative; width: auto; height: auto; aspect-ratio: 4 / 3.3; margin-left: var(--gutter); border-top-left-radius: 46% 38%; }
     .hero-foto::after { background: linear-gradient(0deg, var(--ink), transparent 40%); }
-    .hero-staff { display: none; }
     .hero-grid { padding-block: 0 64px; margin-top: -56px; position: relative; }
     .hero-copy { max-width: none; }
     .hero-facts { margin-top: 40px; display: grid; gap: 6px; }
@@ -156,13 +161,17 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
   .academia-foto :global(img) { object-position: 62% 50%; }
   .academia-copy h2 { margin-bottom: 22px; }
   .academia-copy .link { margin-top: 28px; }
-  .academia-metodo { margin-top: clamp(80px, 10vw, 140px); }
-  .metodo-titulo { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 40px; }
   @media (max-width: 900px) {
     .academia-grid { grid-template-columns: 1fr; padding-right: 0; }
     .academia-foto { margin-inline: var(--gutter); aspect-ratio: 4 / 3; border-radius: 12px; }
+    /* El lado izquierdo de esta foto es casi negro: en móvil se muestra el iluminado */
+    .academia-foto :global(img) { object-position: 100% 50%; filter: brightness(1.12); }
     .academia-copy { padding-inline: var(--gutter); }
   }
+
+  /* ---------- Preguntas ---------- */
+  .faq-grid { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 6vw, 96px); align-items: start; }
+  @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } }
 
   /* ---------- Docentes ---------- */
   .docentes-grid { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(40px, 6vw, 96px); align-items: start; }

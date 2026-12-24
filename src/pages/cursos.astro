@@ -8,17 +8,17 @@ import { fotos, whatsapp } from '../data/academia';
 const organizacion: [string, string, NombreIcono][] = [
   ['Objetivos del alumno', 'Tu experiencia, tus gustos y lo que quieres aprender.', 'objetivo'],
   ['Práctica musical', 'Práctica y técnica conectadas con el instrumento o la voz.', 'nota'],
-  ['Seguimiento individual', 'Atención personalizada durante tu proceso de aprendizaje.', 'progreso']
+  ['Atención a cada alumno', 'Compartes la clase con el grupo, y el profesor corrige tu técnica y adapta los ejercicios a tu nivel.', 'progreso']
 ];
 ---
-<Base pagina="cursos" titulo="Cursos" descripcion="Cursos de piano, guitarra, violín y canto en Tacna para niños, jóvenes y adultos. Clases presenciales de todos los niveles.">
+<Base pagina="cursos" titulo="Cursos" descripcion="Cursos y horarios de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto en Tacna. Clases presenciales para niños, jóvenes y adultos.">
 
   <!-- Apertura breve: quien llega aquí ya quiere ver los cursos, el selector va inmediatamente -->
   <section class="apertura" aria-labelledby="titulo">
     <div class="wrap apertura-grid">
       <p class="kicker in">Clases presenciales · Tacna</p>
       <h1 id="titulo" class="in" style="--d:1">Cursos de <em>música</em></h1>
-      <p class="lead in" style="--d:2">Elige el piano, la guitarra, el violín o tu propia voz. Aprende a tu ritmo, con clases presenciales y un acompañamiento cercano.</p>
+      <p class="lead in" style="--d:2">Elige tu instrumento o tu propia voz y revisa sus horarios. Aprende a tu ritmo, con clases presenciales y un acompañamiento cercano.</p>
     </div>
   </section>
 
@@ -31,7 +31,7 @@ const organizacion: [string, string, NombreIcono][] = [
   <section class="section on-cream" aria-labelledby="organizacion-titulo">
     <div class="wrap org-grid">
       <div class="photo org-foto" data-reveal="img">
-        <Image src={fotos.comunidad} alt="Profesor acompañando a sus alumnos en una práctica de guitarra" widths={[600, 900, 1200]} sizes="(min-width: 900px) 45vw, 100vw" loading="lazy" />
+        <Image src={fotos.comunidad} alt="Ensamble de guitarras de la academia durante una presentación" widths={[600, 900, 1200]} sizes="(min-width: 900px) 45vw, 100vw" loading="lazy" />
       </div>
       <div data-reveal style="--i:1">
         <p class="kicker">Aprender en Prodigios</p>
@@ -42,12 +42,12 @@ const organizacion: [string, string, NombreIcono][] = [
             <li><span class="ico"><Icono nombre={ic} size={22} /></span><div><h3>{t}</h3><p>{d}</p></div></li>
           ))}
         </ol>
-        <a class="btn btn-ink" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={18} />Consultar horarios</a>
+        <a class="btn btn-ink" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={18} />Consultar cupos</a>
       </div>
     </div>
   </section>
 
-  <Cierre kicker="Horarios" titulo="Horarios y <em>disponibilidad</em>" texto="Cuéntanos qué te gustaría aprender. Te ayudaremos a elegir un curso y consultar horarios y disponibilidad." />
+  <Cierre kicker="Cupos" titulo="Encuentra tu <em>horario</em>" texto="¿Ya viste un horario que te acomoda? Escríbenos y te confirmamos si hay cupo. Si aún dudas entre cursos, te ayudamos a elegir." />
 </Base>
 
 <style>

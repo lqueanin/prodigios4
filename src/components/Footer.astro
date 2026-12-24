@@ -8,13 +8,13 @@ import { paginas, cursos, contacto, whatsapp } from '../data/academia';
       <a class="footer-logo" href="index.html" aria-label="Academia de Música Prodigios, ir al inicio">
         <Icono nombre="nota" size={28} /><span>PRODIGIOS</span>
       </a>
-      <p>Clases presenciales de piano, guitarra, violín y canto para niños, jóvenes y adultos en Tacna.</p>
+      <p>Clases presenciales de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto para niños, jóvenes y adultos en Tacna.</p>
     </div>
     <nav aria-label="Páginas">
       <h2>Navegación</h2>
       {paginas.map((p) => <a href={p.href}>{p.label}</a>)}
     </nav>
-    <nav aria-label="Cursos">
+    <nav class="footer-cursos" aria-label="Cursos">
       <h2>Cursos</h2>
       {cursos.map((c) => <a href={`cursos.html#${c.id}`}>{c.titulo}</a>)}
     </nav>
@@ -46,4 +46,15 @@ import { paginas, cursos, contacto, whatsapp } from '../data/academia';
   .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-block: 24px 32px; border-top: 1px solid var(--line-dark); font-size: 13px; color: var(--muted-dark); }
   .footer-bottom a:hover { color: var(--gold); }
   @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+  /* Móvil: más corto (los cursos ya están en el menú y en Inicio) y enlaces de 44 px para el dedo */
+  @media (max-width: 720px) {
+    .footer { padding-top: 36px; }
+    .footer-top { gap: 20px 16px; padding-bottom: 20px; }
+    .footer-logo { margin-bottom: 0; }
+    .footer-brand p, .footer-cursos { display: none; }
+    h2 { margin-bottom: 4px; }
+    nav a, div > a, .footer-bottom a { display: flex; align-items: center; min-height: 44px; }
+    .footer-bottom { align-items: center; gap: 0 16px; padding-block: 8px 12px; }
+    .footer-bottom span { display: flex; align-items: center; gap: 6px; }
+  }
 </style>

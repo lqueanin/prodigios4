@@ -92,9 +92,9 @@ const { actual } = Astro.props;
   }
   @keyframes menu-in { from { opacity: 0; transform: translateY(10px); } }
 
-  @media (max-width: 1080px) { .nav { display: none; } .header-wa { margin-left: auto; } }
-  @media (max-width: 720px) { .header-wa { display: none; } .menu-btn { display: block; } .brand-tag { display: none; } }
-  @media (min-width: 721px) { .menu { display: none !important; } }
+  @media (max-width: 1080px) { .nav { display: none; } .header-wa { margin-left: auto; } .menu-btn { display: block; margin-left: 0; } }
+  @media (max-width: 720px) { .header-wa { display: none; } .menu-btn { margin-left: auto; } .brand-tag { display: none; } }
+  @media (min-width: 1081px) { .menu { display: none !important; } }
 </style>
 
 <script>

@@ -27,4 +27,4 @@ Cada push a `main` lo compila y publica Cloudflare en el Worker `prodigios4`:
 
 ## Pendiente (contenido que el sitio no tiene)
 
-Horarios, precios, clase de prueba y testimonios autorizados. La sección de testimonios se quitó hasta que existan.
+Origen de la academia (preguntar al dueño), horario de atención, precios, fotos reales de los cursos nuevos (las de guitarra eléctrica, requinto, ukelele, viola y violoncelo son generadas con IA), clase de prueba y testimonios autorizados. La sección de testimonios se quitó hasta que existan.

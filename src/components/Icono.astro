@@ -1,6 +1,6 @@
 ---
 // Íconos de trazo del sitio original. Solo los que siguen en uso.
-export type NombreIcono = 'whatsapp' | 'flecha' | 'nota' | 'pin' | 'cerrar' | 'ampliar' | 'abajo' | 'personas' | 'progreso' | 'escenario' | 'oido' | 'objetivo' | 'check' | 'corazon';
+export type NombreIcono = 'whatsapp' | 'flecha' | 'nota' | 'pin' | 'cerrar' | 'ampliar' | 'abajo' | 'personas' | 'progreso' | 'escenario' | 'oido' | 'objetivo' | 'check' | 'corazon' | 'reloj';
 interface Props { nombre: NombreIcono; size?: number }
 const { nombre, size = 20 } = Astro.props;
 const trazos: Record<string, string> = {
@@ -14,6 +14,7 @@ const trazos: Record<string, string> = {
   progreso: '<path d="M3 21h18M5 18v-5h3v5M11 18V9h3v9M17 18V5h3v13"/>',
   escenario: '<path d="M3 4h18v16H3zM7 4v16M17 4v16M3 10l4 3M21 10l-4 3M7 20h10"/>',
   oido: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+  reloj: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   objetivo: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
   check: '<path d="M20 6 9 17l-5-5"/>',
   corazon: '<path d="M12 21 3.6 12.4a5 5 0 0 1 7.1-7.1L12 6.6l1.3-1.3a5 5 0 0 1 7.1 7.1L12 21Z"/>'

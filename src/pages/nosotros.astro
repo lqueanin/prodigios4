@@ -9,7 +9,7 @@ import { fotos, galeria, cursos } from '../data/academia';
 const violin = cursos.find((c) => c.id === 'violin')!;
 const actividades = ['violin-interpretacion', 'guitarra-detalle', 'voz-expresion'].map((id) => galeria.find((f) => f.id === id)!);
 ---
-<Base pagina="nosotros" titulo="Nosotros" descripcion="Conoce Prodigios, una academia de música en Tacna. Clases presenciales de piano, guitarra, violín y canto con un acompañamiento cercano.">
+<Base pagina="nosotros" titulo="Nosotros" descripcion="Conoce Prodigios, una academia de música en Tacna. Clases presenciales de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto con un acompañamiento cercano.">
 
   <!-- Apertura: texto y fotografía juntos en la primera vista -->
   <section class="apertura nos-apertura" aria-labelledby="titulo">
@@ -41,7 +41,7 @@ const actividades = ['violin-interpretacion', 'guitarra-detalle', 'voz-expresion
         <p>Creemos en un ambiente cercano, donde preguntar, probar y volver a intentarlo forman parte de la clase. Un espacio para aprender a tu ritmo y disfrutar del camino.</p>
         <ul class="nos-datos" role="list">
           <li><span class="ico"><Icono nombre="personas" size={20} /></span><strong>Para todas las edades</strong><span>Niños, jóvenes y adultos.</span></li>
-          <li><span class="ico"><Icono nombre="nota" size={20} /></span><strong>Instrumentos y canto</strong><span>Piano, guitarra, violín y canto.</span></li>
+          <li><span class="ico"><Icono nombre="nota" size={20} /></span><strong>Instrumentos y canto</strong><span>Piano, guitarras, ukelele, violín, viola, violoncelo y canto.</span></li>
           <li><span class="ico"><Icono nombre="pin" size={20} /></span><strong>Sede en Tacna</strong><span>Clases de música presenciales.</span></li>
         </ul>
       </div>

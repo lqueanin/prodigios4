@@ -178,6 +178,9 @@ p { text-wrap: pretty; }
 .chips-info li svg { color: var(--gold-text); flex: none; }
 .on-cream .chips-info li { background: var(--white); }
 
+/* Marca de datos por confirmar: solo aparece en desarrollo */
+.tag-prueba { display: inline-block; padding: 2px 8px; border: 1px dashed currentColor; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0; line-height: 1.5; white-space: nowrap; color: #b3261e; background: #fff1ef; }
+
 /* Ícono en círculo dorado, reemplaza a la numeración */
 .ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgb(244 198 45 / .22); color: var(--gold-text); }
 .on-dark .ico { background: rgb(244 198 45 / .14); color: var(--gold); }
