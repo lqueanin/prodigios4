@@ -1,0 +1,106 @@
+---
+// Consulta breve: arma el mensaje y abre WhatsApp listo para enviar. No guarda ni envía datos por su cuenta.
+import { contacto, cursos } from '../data/academia';
+// En Contacto es el formulario principal y su título es h2; dentro del cierre es h3.
+interface Props { titulo?: string; nivel?: 'h2' | 'h3' }
+const { titulo = 'Consulta rápida', nivel: Titulo = 'h3' } = Astro.props;
+---
+<div class="rapido" id="consulta-rapida">
+  <Titulo class="rapido-titulo">{titulo}</Titulo>
+  <form data-rapido data-numero={contacto.whatsapp} novalidate>
+    <div class="fila">
+      <label>Nombre<input name="nombre" type="text" required maxlength="100" autocomplete="name" placeholder="Tu nombre" aria-describedby="rapido-nota" /></label>
+      <label>Edad del alumno<input name="edad" type="text" inputmode="numeric" maxlength="3" placeholder="Ej. 9" /></label>
+    </div>
+    <fieldset>
+      <legend>Instrumento</legend>
+      <div class="chips">
+        {[...cursos.map((c) => c.titulo), 'Aún no lo sé'].map((c) => (
+          <label class="chip"><input type="radio" name="curso" value={c} /><span>{c}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Nivel</legend>
+      <div class="chips">
+        {['Desde cero', 'Con experiencia'].map((n) => (
+          <label class="chip"><input type="radio" name="nivel" value={n} /><span>{n}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>¿Cuándo puedes venir?</legend>
+      <div class="chips">
+        {['Mañanas', 'Tardes', 'Sábados'].map((m) => (
+          <label class="chip"><input type="checkbox" name="disponibilidad" value={m} /><span>{m}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <button class="btn" type="submit">Enviar consulta</button>
+    <p class="nota" id="rapido-nota" aria-live="polite" data-nota>Tu consulta se abrirá en WhatsApp para que la revises y envíes.</p>
+  </form>
+</div>
+
+<style>
+  .rapido { padding: clamp(20px, 2.4vw, 32px); border-radius: 14px; background: var(--white); color: var(--ink); scroll-margin-top: calc(var(--header-h) + 16px); }
+  .rapido-titulo { font-size: 24px; letter-spacing: -.035em; line-height: 1.2; margin-bottom: 18px; }
+  form { display: grid; gap: 18px; }
+  .fila { display: grid; grid-template-columns: 1fr 132px; gap: 14px; }
+  label, legend { display: grid; gap: 8px; font-size: 14px; font-weight: 700; }
+  fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+  legend { margin-bottom: 8px; padding: 0; }
+  input[type='text'] {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper);
+    font-size: 16px; font-weight: 500; transition: border-color 200ms, box-shadow 200ms, background-color 200ms;
+  }
+  input::placeholder { color: #756d60; }
+  input[type='text']:focus { outline: none; border-color: var(--ink); background: var(--white); box-shadow: 0 0 0 3px rgb(244 198 45 / .45); }
+  input[aria-invalid='true'] { border-color: #b3261e; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { position: relative; display: block; font-weight: 600; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span { display: block; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; transition: background-color 200ms, color 200ms, border-color 200ms; }
+  .chip input:hover + span { border-color: var(--ink); }
+  .chip input:checked + span { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .chip input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .btn { justify-content: center; width: 100%; }
+  .rapido .nota { font-size: 13px; color: var(--muted); text-align: center; }
+  .rapido .nota.is-error { color: #b3261e; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-rapido]').forEach((form) => {
+    const nota = form.querySelector<HTMLElement>('[data-nota]')!;
+    const nombre = form.elements.namedItem('nombre') as HTMLInputElement;
+    nombre.addEventListener('input', () => nombre.removeAttribute('aria-invalid'));
+
+    // Preselecciona el curso si se llega con ?curso=Piano
+    const pedido = new URLSearchParams(location.search).get('curso');
+    form.querySelectorAll<HTMLInputElement>('input[name="curso"]').forEach((r) => { if (r.value === pedido) r.checked = true; });
+
+    // "Usar el formulario" lleva aquí y deja el cursor listo para escribir.
+    document.querySelectorAll<HTMLAnchorElement>('a[href="#consulta-rapida"]').forEach((a) =>
+      a.addEventListener('click', () => setTimeout(() => nombre.focus({ preventScroll: true }), 50))); // tras el salto del ancla, que quita el foco
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const datos = new FormData(form);
+      const v = (k: string) => String(datos.get(k) || '').trim();
+      if (!v('nombre')) {
+        nombre.setAttribute('aria-invalid', 'true');
+        nota.textContent = 'Escribe tu nombre.';
+        nota.classList.add('is-error');
+        nombre.focus();
+        return;
+      }
+      nota.classList.remove('is-error');
+      const lineas = ['Hola, quisiera información sobre las clases en Prodigios.', '', `Nombre: ${v('nombre')}`, `Instrumento: ${v('curso') || 'Aún no lo sé'}`];
+      if (v('edad')) lineas.push(`Edad del alumno: ${v('edad')}`);
+      if (v('nivel')) lineas.push(`Nivel: ${v('nivel')}`);
+      const momentos = datos.getAll('disponibilidad').join(', ').toLowerCase();
+      if (momentos) lineas.push(`Disponibilidad: ${momentos}`);
+      nota.textContent = 'Abriendo WhatsApp. Revisa tu consulta y pulsa Enviar allí.';
+      location.assign(`https://wa.me/${form.dataset.numero}?text=${encodeURIComponent(lineas.join('\n'))}`);
+    });
+  });
+</script>

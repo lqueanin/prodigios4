@@ -3,22 +3,23 @@
 // porque "¿dónde queda?" es la última duda de una familia antes de escribir.
 import { Image } from 'astro:assets';
 import Icono from './Icono.astro';
-import { contacto, whatsapp, fotos } from '../data/academia';
-interface Props { titulo: string; texto: string; kicker?: string }
-const { titulo, texto, kicker = 'Consultas' } = Astro.props;
+import FormularioRapido from './FormularioRapido.astro';
+import { contacto, horarios, whatsapp, fotos } from '../data/academia';
+interface Props { titulo: string; texto: string; kicker?: string; formulario?: boolean }
+const { titulo, texto, kicker = 'Consultas', formulario = false } = Astro.props;
 ---
-<section class="cierre on-dark" aria-labelledby="cierre-titulo" data-hide-wa>
+<section class:list={['cierre on-dark', { 'con-form': formulario }]} aria-labelledby="cierre-titulo" data-hide-wa>
   <div class="cierre-foto" aria-hidden="true">
     <Image src={fotos.partituraPiano} alt="" widths={[640, 1000, 1400]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" />
   </div>
-  <div class="wrap">
+  <div class="wrap cierre-grid">
     <div class="cierre-copy" data-reveal>
       <p class="kicker">{kicker}</p>
       <h2 id="cierre-titulo" set:html={titulo} />
       <p class="lead">{texto}</p>
       <div class="cierre-actions">
-        <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} />Escríbenos por WhatsApp<span class="btn-arrow"><Icono nombre="flecha" size={16} /></span></a>
-        <a class="link" href="contacto.html#formulario">Usar el formulario</a>
+        <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} /><span>Escríbenos<span class="btn-resto"> por WhatsApp</span></span></a>
+        <a class="link" href={formulario ? '#consulta-rapida' : 'contacto.html#formulario'}>Usar el formulario</a>
       </div>
       <a class="cierre-lugar" href={contacto.maps} target="_blank" rel="noopener noreferrer" data-reveal style="--i:2">
         <span class="cierre-pin"><Icono nombre="pin" size={22} /></span>
@@ -28,7 +29,14 @@ const { titulo, texto, kicker = 'Consultas' } = Astro.props;
         </span>
         <span class="cierre-lugar-link">Abrir en Google Maps ↗</span>
       </a>
+      {formulario && horarios.length > 0 && (
+        <div class="cierre-horario">
+          <h3>Horario de atención{horarios.some((h) => h.prueba) && <b class="tag-prueba">Por confirmar</b>}</h3>
+          <dl>{horarios.map((h) => <div><dt>{h.dias}</dt><dd>{h.horas}</dd></div>)}</dl>
+        </div>
+      )}
     </div>
+    {formulario && <FormularioRapido />}
   </div>
 </section>
 
@@ -62,4 +70,20 @@ const { titulo, texto, kicker = 'Consultas' } = Astro.props;
     .cierre-foto { inset: 0; }
     .cierre-foto::after { background: linear-gradient(180deg, rgb(9 10 9 / .7), var(--ink) 75%); }
   }
+  @media (max-width: 640px) {
+    .cierre-actions { flex-wrap: nowrap; gap: 8px; margin-top: 28px; }
+    .cierre-actions .btn, .cierre-actions .link { min-height: 46px; padding: 0 clamp(10px, 3.6vw, 18px); font-size: clamp(12px, 3.6vw, 15px); }
+    .cierre-actions .btn { gap: 8px; }
+    .btn-resto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+
+  /* ---------- Portada: consulta rápida junto al texto ---------- */
+  .con-form .cierre-grid { display: grid; grid-template-columns: 6fr 5fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .con-form .cierre-copy { max-width: 600px; }
+  .cierre-horario { margin-top: 24px; }
+  .cierre-horario h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 15px; letter-spacing: 0; }
+  .cierre-horario dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--line-dark); font-size: 15px; }
+  .cierre-horario dd { color: var(--muted-dark); font-variant-numeric: tabular-nums; }
+  @media (max-width: 960px) { .con-form .cierre-grid { grid-template-columns: minmax(0, 1fr); } .con-form .cierre-copy { max-width: none; } }
+  @media (max-width: 640px) { .con-form { padding-block: 56px; } }
 </style>

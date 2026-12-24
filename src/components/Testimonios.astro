@@ -1,0 +1,49 @@
+---
+// Opiniones de familias y alumnos adultos. Sin testimonios publicables, la sección no se muestra.
+import { contacto, testimonios } from '../data/academia';
+---
+{testimonios.length > 0 && (
+  <section class="section on-cream" aria-labelledby="testimonios-titulo">
+    <div class="wrap">
+      <header class="head" data-reveal>
+        <div>
+          <p class="kicker">Testimonios</p>
+          <h2 id="testimonios-titulo">Lo que dicen las familias y los <em>alumnos</em></h2>
+        </div>
+        <div class="head-aside">
+          <a class="link" href={contacto.resenas} target="_blank" rel="noopener noreferrer">Ver opiniones en Google</a>
+        </div>
+      </header>
+      <ul class="testimonios" role="list">
+        {testimonios.map((t, i) => (
+          <li data-reveal style={`--i:${i}`}>
+            <figure>
+              <p class="tipo">{t.tipo === 'familia' ? 'Familia' : 'Alumno adulto'}{t.prueba && <b class="tag-prueba">Por confirmar</b>}</p>
+              <blockquote>{t.texto}</blockquote>
+              <figcaption><strong>{t.nombre}</strong><span>{t.detalle}</span></figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .testimonios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 0; margin: 0; list-style: none; }
+  figure { display: flex; flex-direction: column; gap: 16px; height: 100%; padding: 26px; border-radius: 14px; background: var(--white); }
+  .tipo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; color: var(--gold-text); }
+  blockquote { font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+  figcaption { display: grid; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
+  figcaption span { color: var(--muted); font-size: 14px; }
+  /* En pantallas angostas: fila deslizable, para no alargar la página */
+  @media (max-width: 900px) {
+    .testimonios {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(82%, 340px); gap: 12px;
+      overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+      margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter);
+    }
+    .testimonios li { scroll-snap-align: start; }
+    figure { padding: 20px; }
+  }
+</style>

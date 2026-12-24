@@ -1,12 +1,13 @@
 ---
 // Selector de instrumento: los nombres grandes funcionan como pestañas y el curso elegido
 // se muestra como foto + ficha lado a lado, de modo que todo entra en una sola pantalla.
-// Sin JS se muestran los 4 cursos uno tras otro.
+// Sin JS se muestran todos los cursos uno tras otro.
 import { Image } from 'astro:assets';
 import Icono from './Icono.astro';
-import { cursos, whatsapp } from '../data/academia';
+import { cursos, datosComunes, docentes, whatsapp } from '../data/academia';
 interface Props { completo?: boolean }
 const { completo = false } = Astro.props;
+const docenteDe = (id: string) => docentes.find((d) => d.cursos.includes(id))?.id;
 ---
 <div class:list={['selector', { 'is-completo': completo }]} data-selector>
   <div class="tabs" role="tablist" aria-label="Elegir un curso" data-reveal>
@@ -30,10 +31,6 @@ const { completo = false } = Astro.props;
           <p class="ficha-lema">{c.lema}</p>
           <h3 class="ficha-titulo">{c.titulo}</h3>
           <p class="ficha-desc">{c.descripcion}</p>
-          <ul class="chips-info" role="list" aria-label="Datos del curso">
-            <li><Icono nombre="personas" size={16} />{c.publico}</li>
-            <li><Icono nombre="progreso" size={16} />{c.nivel}</li>
-          </ul>
 
           <div class="ficha-aprende">
             <p class="ficha-sub">Qué aprenderás</p>
@@ -47,16 +44,42 @@ const { completo = false } = Astro.props;
           </div>
 
           <div class="ficha-actions">
-            <a class="btn" href={whatsapp(`Hola, quisiera información sobre el curso de ${c.titulo}, sus horarios y disponibilidad.`)} target="_blank" rel="noopener noreferrer">
+            <a class="btn" href={whatsapp(`Hola, quisiera información sobre el curso de ${c.titulo} y los cupos disponibles.`)} target="_blank" rel="noopener noreferrer">
               <Icono nombre="whatsapp" size={18} />Consultar {c.titulo.toLowerCase()}
             </a>
             {completo
-              ? <a class="link" href="profesores.html">Ver profesores <Icono nombre="flecha" size={16} /></a>
-              : <a class="link" href={`cursos.html#${c.id}`}>Ver programa <Icono nombre="flecha" size={16} /></a>}
+              ? <a class="link" href={`profesores.html#${docenteDe(c.id) ?? ''}`}>Ver profesor</a>
+              : <a class="link" href={`cursos.html#${c.id}`}>Ver horarios</a>}
           </div>
         </div>
+
+        {completo && (
+          <section class="horario" aria-label={`Horarios de ${c.titulo.toLowerCase()}`}>
+            <h4 class="horario-titulo"><Icono nombre="reloj" size={18} />Horarios de {c.titulo.toLowerCase()}</h4>
+            <div class="horario-dias">
+              {c.horario.map((h) => (
+                <div>
+                  <p class="horario-dia">{h.dias}</p>
+                  {([['Mañana', h.manana], ['Tarde', h.tarde]] as const).map(([momento, horas]) => horas && (
+                    <div class="turno">
+                      <span>{momento}</span>
+                      <ul role="list">{horas.map((x) => <li>{x}</li>)}</ul>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </article>
     ))}
+  </div>
+
+  <div class="comunes">
+    <p>En todos los cursos</p>
+    <ul class="chips-info" role="list">
+      {datosComunes.map((d) => <li><Icono nombre={d.icono} size={16} />{d.texto}{d.prueba && <b class="tag-prueba">Por confirmar</b>}</li>)}
+    </ul>
   </div>
 </div>
 
@@ -64,10 +87,10 @@ const { completo = false } = Astro.props;
   /* Pestañas verticales a la izquierda; el curso elegido a la derecha en un solo bloque rectangular */
   .selector { display: grid; grid-template-columns: minmax(200px, 3fr) 9fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
 
-  .tabs { display: grid; align-content: center; gap: 14px; }
+  .tabs { display: grid; align-self: start; gap: 6px; }
   .tab {
     position: relative; display: block; width: fit-content; padding: 6px 0 12px; text-align: left;
-    font-size: clamp(36px, 4vw, 60px); font-weight: 760; letter-spacing: -.055em; line-height: 1;
+    font-size: clamp(26px, 2.35vw, 34px); font-weight: 760; letter-spacing: -.055em; line-height: 1;
     color: color-mix(in srgb, var(--ink) 28%, transparent); transition: color 300ms var(--ease-out), transform 400ms var(--ease-out);
   }
   .tab::after {
@@ -78,15 +101,17 @@ const { completo = false } = Astro.props;
   .tab[aria-selected='true'] { color: var(--ink); transform: none; }
   .tab[aria-selected='true']::after { transform: scaleX(1); }
 
-  .panels { display: grid; }
+  .panels { display: grid; position: relative; min-width: 0; }
   .panel {
-    grid-area: 1 / 1; display: grid; grid-template-columns: 5fr 6fr; align-items: stretch;
+    grid-area: 1 / 1; display: grid; grid-template-columns: 5fr 6fr; grid-template-rows: 1fr auto; align-items: stretch;
     border-radius: 16px; overflow: hidden; background: var(--white); box-shadow: 0 30px 60px -44px rgb(9 10 9 / .45);
     scroll-margin-top: calc(var(--header-h) + 24px);
   }
   .panel-photo { border-radius: 0; min-height: 100%; }
   .panel-photo :global(img) { position: absolute; inset: 0; transition: transform 1200ms var(--ease-out); }
 
+  .comunes { grid-column: -2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: calc(clamp(28px, 4vw, 64px) * -1 + 20px); }
+  .comunes p { font-size: 14px; font-weight: 700; }
   .ficha { display: flex; flex-direction: column; gap: 12px; padding: clamp(24px, 2.6vw, 36px); }
   .ficha-lema { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
   .ficha-titulo { font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.045em; line-height: 1; }
@@ -100,6 +125,16 @@ const { completo = false } = Astro.props;
   .ficha-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px; }
   .ficha-actions .btn, .ficha-actions .link { min-height: 46px; font-size: 14px; }
   .ficha-actions .btn { padding: 0 20px; }
+
+  .horario { grid-column: 1 / -1; padding: clamp(20px, 2.2vw, 30px) clamp(24px, 2.6vw, 36px); border-top: 1px solid var(--line); }
+  .horario-titulo { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font-size: 18px; letter-spacing: -.02em; }
+  .horario-titulo :global(svg) { color: var(--gold-text); }
+  .horario-dias { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 28px; }
+  .horario-dia { margin-bottom: 10px; font-size: 15px; font-weight: 700; }
+  .turno { margin-top: 10px; }
+  .turno > span { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+  .turno ul { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; list-style: none; }
+  .turno li { padding: 5px 10px; border-radius: 8px; background: var(--paper); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* Con JS: pestañas con fundido cruzado */
   :global(.js) .panel { opacity: 0; visibility: hidden; transition: opacity 420ms var(--ease-out), visibility 0s 420ms; }
@@ -121,18 +156,28 @@ const { completo = false } = Astro.props;
   @media (max-width: 1100px) {
     .selector { grid-template-columns: 1fr; gap: 18px; }
     .tabs {
-      display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+      display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
       margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter); scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
-    .tab { scroll-snap-align: start; flex: none; font-size: clamp(34px, 8vw, 52px); }
+    .tab { scroll-snap-align: start; flex: none; font-size: clamp(28px, 6vw, 40px); }
     .tab:hover { transform: none; }
+    .comunes { margin-top: 0; }
   }
   @media (max-width: 760px) {
-    .panel { grid-template-columns: 1fr; }
+    .panel { grid-template-columns: 1fr; grid-template-rows: none; }
+    /* Cada curso ocupa solo su alto: los horarios varían mucho de uno a otro */
+    :global(.js) .panel:not(.is-active) { position: absolute; inset: 0 0 auto; }
     .panel-photo { min-height: 0; aspect-ratio: 4 / 3; }
     .ficha-titulo { display: none; }
   }
+  @media (max-width: 640px) {
+    .ficha, .horario { padding: 20px 16px; }
+    .ficha-actions { gap: 8px; }
+    .ficha-actions .btn, .ficha-actions .link { min-height: 44px; padding: 0 clamp(10px, 3.6vw, 18px); font-size: clamp(12px, 3.5vw, 14px); }
+    .ficha-actions .btn { gap: 6px; }
+  }
+  @media (max-width: 350px) { .ficha-actions .btn :global(svg) { display: none; } }
 </style>
 
 <script>

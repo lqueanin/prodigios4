@@ -1,16 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Icono, { type NombreIcono } from '../components/Icono.astro';
+import Icono from '../components/Icono.astro';
 import Cierre from '../components/Cierre.astro';
-import { docentes } from '../data/academia';
-const apoyo: [string, string, NombreIcono][] = [
-  ['Objetivos del alumno', 'Tu experiencia, tus gustos y lo que quieres aprender orientan el trabajo en clase.', 'objetivo'],
-  ['Técnica y repertorio', 'Ponemos en práctica lo aprendido con el instrumento o la voz y tu repertorio.', 'nota'],
-  ['Seguimiento individual', 'Atención cercana para resolver dudas, practicar y avanzar a tu ritmo.', 'progreso']
-];
+import { cursos, docentes } from '../data/academia';
 ---
-<Base pagina="profesores" titulo="Profesores" descripcion="Conoce al equipo docente de la Academia de Música Prodigios en Tacna: formación y trayectoria de nuestros profesores de piano, guitarra, canto y música antigua.">
+<Base pagina="profesores" titulo="Profesores" descripcion="Conoce al equipo docente de la Academia de Música Prodigios en Tacna: formación y trayectoria de nuestros profesores de piano, guitarra, violín, viola, violoncelo y canto.">
 
   <section class="apertura" aria-labelledby="titulo">
     <div class="wrap apertura-grid">
@@ -32,7 +27,7 @@ const apoyo: [string, string, NombreIcono][] = [
                 : <span class="monograma" aria-hidden="true"><Icono nombre="nota" size={22} /><b>{d.iniciales}</b></span>}
             </div>
             <div class="perfil-texto">
-              <span class="perfil-area">{d.area}</span>
+              <div class="perfil-areas">{d.cursos.map((id) => <span class="perfil-area">{cursos.find((c) => c.id === id)!.titulo}</span>)}</div>
               <h3>{d.nombre}</h3>
               <p>{d.bio}</p>
               {d.experiencia && (
@@ -44,9 +39,7 @@ const apoyo: [string, string, NombreIcono][] = [
                   })}</ul>
                 </details>
               )}
-              {d.curso && (
-                <a class="link perfil-btn" href={`cursos.html#${d.curso}`}>Ver curso de {d.area.toLowerCase()} <Icono nombre="flecha" size={16} /></a>
-              )}
+              <a class="link perfil-btn" href={`cursos.html#${d.cursos[0]}`}>{d.cursos.length > 1 ? 'Ver cursos y horarios' : `Ver curso de ${d.area.toLowerCase()}`}</a>
             </div>
           </article>
         ))}
@@ -60,13 +53,8 @@ const apoyo: [string, string, NombreIcono][] = [
         <p class="kicker">Enseñanza</p>
         <h2 id="apoyo-titulo">Seguimiento del aprendizaje</h2>
         <p class="lead apoyo-lead">Aprender lleva práctica y tiempo. En Prodigios trabajamos contigo para que entiendas lo que tocas, disfrutes del proceso y avances con confianza.</p>
-        <a class="btn btn-ink" href="contacto.html#formulario">Consulta tu próxima clase<span class="btn-arrow"><Icono nombre="flecha" size={16} /></span></a>
       </div>
-      <ol class="apoyo-list" role="list">
-        {apoyo.map(([t, d, ic], i) => (
-          <li data-reveal style={`--i:${i}`}><span class="ico"><Icono nombre={ic} size={22} /></span><div><h3>{t}</h3><p>{d}</p></div></li>
-        ))}
-      </ol>
+      <a class="btn btn-ink" href="contacto.html#formulario" data-reveal style="--i:1">Consulta tu próxima clase</a>
     </div>
   </section>
 
@@ -116,6 +104,7 @@ const apoyo: [string, string, NombreIcono][] = [
   .monograma b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 52px; line-height: 1; }
 
   .perfil-texto { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 6px 4px 4px 0; height: 100%; }
+  .perfil-areas { display: flex; flex-wrap: wrap; gap: 6px; }
   .perfil-area {
     display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
     background: rgb(244 198 45 / .22); color: var(--gold-text); font-size: 14px; font-weight: 800; letter-spacing: .02em;
@@ -139,27 +128,23 @@ const apoyo: [string, string, NombreIcono][] = [
   }
   @keyframes abre { from { opacity: 0; transform: translateY(-6px); } }
 
-  .apoyo-grid { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .apoyo-grid { display: grid; grid-template-columns: 1fr auto; gap: 28px clamp(40px, 6vw, 96px); align-items: center; }
   .apoyo-grid h2 { margin-bottom: 20px; }
-  .apoyo-lead { margin-bottom: 28px; }
-  .apoyo-list { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
-  .apoyo-list li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: center; padding: 18px 20px; border-radius: 10px; background: var(--white); }
-  .apoyo-list h3 { font-size: 19px; margin-bottom: 4px; }
-  .apoyo-list p { color: var(--muted); font-size: 15px; }
+  .apoyo-lead { max-width: 60ch; }
 
   @media (max-width: 1080px) { .perfiles { grid-template-columns: 1fr; } }
   @media (max-width: 640px) {
     .perfil { grid-template-columns: 96px 1fr; gap: 16px; padding: 16px; }
     .perfil-foto { grid-row: span 1; align-self: start; }
     .perfil-texto { display: contents; }
-    .perfil-area { grid-column: 2; grid-row: 1; align-self: start; justify-self: start; }
-    .perfil h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 22px; }
+    .perfil-areas { grid-column: 1 / -1; grid-row: 2; }
+    .perfil h3 { grid-column: 2; grid-row: 1; align-self: center; font-size: 22px; }
     .perfil-foto { grid-column: 1; grid-row: 1; }
     .perfil-texto > p, .perfil-exp, .perfil-btn { grid-column: 1 / -1; }
+    .perfil-btn { justify-self: start; padding: 0 20px; }
     .monograma b { font-size: 34px; }
     .monograma :global(svg) { display: none; }
     .perfil-exp li { grid-template-columns: 1fr; gap: 2px; }
-    .apoyo-grid { grid-template-columns: 1fr; }
   }
-  @media (max-width: 900px) { .apoyo-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .apoyo-grid { grid-template-columns: 1fr; justify-items: start; } }
 </style>
