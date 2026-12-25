@@ -44,8 +44,15 @@ export const paginas = [
 
 export type Dato = Prueba & { icono: 'personas' | 'nota' | 'reloj' | 'corazon'; texto: string };
 
+// Según la academia (24/12/2026): en qué cursos hay instrumento para practicar en clase.
+export const etiquetaInstrumento = {
+  aula: 'Instrumento disponible en clase',
+  propio: 'Debes traer tu instrumento',
+  voz: 'No necesitas instrumento'
+} as const;
+
 export type Curso = {
-  id: string; titulo: string; descripcion: string; aprendizaje: string;
+  id: string; instrumento: keyof typeof etiquetaInstrumento; titulo: string; descripcion: string; aprendizaje: string;
   lema: string; lecciones: string[]; foto: ImageMetadata; alt: string; posicion?: string; horario: Turno[];
 };
 
@@ -77,7 +84,7 @@ const horarioArcos: Turno[] = [
 // no muestran a alumnos reales. Conviene reemplazarlas cuando haya fotos de la academia.
 export const cursos: Curso[] = [
   {
-    id: 'piano', titulo: 'Piano', lema: 'Lectura y técnica de piano',
+    id: 'piano', instrumento: 'aula', titulo: 'Piano', lema: 'Lectura y técnica de piano',
     descripcion: 'Desarrolla tu sensibilidad musical y técnica desde cero o lleva tu talento más lejos.',
     aprendizaje: 'Técnica, lectura y repertorio',
     lecciones: ['Lectura musical y coordinación de ambas manos.', 'Técnica y expresión al tocar.', 'Repertorio para poner en práctica lo aprendido.'],
@@ -85,7 +92,7 @@ export const cursos: Curso[] = [
     horario: horarioPianoCanto
   },
   {
-    id: 'guitarra', titulo: 'Guitarra', lema: 'Acordes y acompañamiento',
+    id: 'guitarra', instrumento: 'aula', titulo: 'Guitarra', lema: 'Acordes y acompañamiento',
     descripcion: 'Aprende diferentes estilos y acompaña tus canciones favoritas.',
     aprendizaje: 'Acordes, ritmo y repertorio',
     lecciones: ['Acordes, cambios y acompañamiento.', 'Ritmo y diferentes formas de tocar.', 'Canciones para construir tu repertorio.'],
@@ -93,7 +100,7 @@ export const cursos: Curso[] = [
     horario: horarioGuitarra
   },
   {
-    id: 'guitarra-electrica', titulo: 'Guitarra eléctrica', lema: 'Riffs, ritmo y solos',
+    id: 'guitarra-electrica', instrumento: 'propio', titulo: 'Guitarra eléctrica', lema: 'Riffs, ritmo y solos',
     descripcion: 'Descubre el sonido de la guitarra eléctrica y toca la música que te gusta.',
     aprendizaje: 'Técnica, riffs y acompañamiento',
     lecciones: ['Postura, púa y digitación.', 'Acordes, riffs y ritmo.', 'Canciones y primeros solos.'],
@@ -101,7 +108,7 @@ export const cursos: Curso[] = [
     horario: horarioCuerdas
   },
   {
-    id: 'requinto', titulo: 'Requinto', lema: 'Melodías y adornos',
+    id: 'requinto', instrumento: 'aula', titulo: 'Requinto', lema: 'Melodías y adornos',
     descripcion: 'Aprende a llevar la melodía con el requinto, la voz cantante de boleros y valses.',
     aprendizaje: 'Punteo, melodía y repertorio',
     lecciones: ['Punteo y digitación.', 'Introducciones, melodías y adornos.', 'Repertorio para tocar solo o acompañado.'],
@@ -109,7 +116,7 @@ export const cursos: Curso[] = [
     horario: horarioCuerdas
   },
   {
-    id: 'ukelele', titulo: 'Ukelele', lema: 'Primeros acordes y ritmo',
+    id: 'ukelele', instrumento: 'aula', titulo: 'Ukelele', lema: 'Primeros acordes y ritmo',
     descripcion: 'Un instrumento pequeño y alegre para empezar a tocar y acompañar canciones.',
     aprendizaje: 'Acordes, rasgueo y canciones',
     lecciones: ['Postura, afinación y primeros acordes.', 'Rasgueos y cambios de acorde.', 'Canciones para tocar y cantar.'],
@@ -117,15 +124,15 @@ export const cursos: Curso[] = [
     horario: horarioCuerdas
   },
   {
-    id: 'violin', titulo: 'Violín', lema: 'Afinación y técnica de arco',
-    descripcion: 'Formación clásica y contemporánea para todas las edades.',
+    id: 'violin', instrumento: 'aula', titulo: 'Violín', lema: 'Afinación y técnica de arco',
+    descripcion: 'Formación clásica y contemporánea para niños, jóvenes y adultos.',
     aprendizaje: 'Postura, afinación y repertorio',
     lecciones: ['Postura y manejo del instrumento y el arco.', 'Afinación, lectura y técnica.', 'Repertorio clásico y contemporáneo.'],
     foto: cursoViolin, alt: 'Alumna tocando el violín en una presentación, acompañada por un guitarrista', posicion: '55% 50%',
     horario: horarioArcos
   },
   {
-    id: 'viola', titulo: 'Viola', lema: 'Sonido cálido y técnica de arco',
+    id: 'viola', instrumento: 'propio', titulo: 'Viola', lema: 'Sonido cálido y técnica de arco',
     descripcion: 'Explora el timbre cálido y profundo de la viola, desde las bases del instrumento.',
     aprendizaje: 'Postura, afinación y repertorio',
     lecciones: ['Postura y manejo del instrumento y el arco.', 'Afinación, lectura y técnica.', 'Repertorio para interpretar solo y en conjunto.'],
@@ -133,7 +140,7 @@ export const cursos: Curso[] = [
     horario: horarioArcos
   },
   {
-    id: 'violoncelo', titulo: 'Violoncelo', lema: 'Arco, afinación y expresión',
+    id: 'violoncelo', instrumento: 'propio', titulo: 'Violoncelo', lema: 'Arco, afinación y expresión',
     descripcion: 'Desarrolla un sonido profundo y expresivo con el violoncelo.',
     aprendizaje: 'Postura, arco y repertorio',
     lecciones: ['Postura y manejo del instrumento y el arco.', 'Afinación, lectura y técnica.', 'Repertorio para interpretar solo y en conjunto.'],
@@ -141,7 +148,7 @@ export const cursos: Curso[] = [
     horario: horarioArcos
   },
   {
-    id: 'canto', titulo: 'Canto', lema: 'Respiración y técnica vocal',
+    id: 'canto', instrumento: 'voz', titulo: 'Canto', lema: 'Respiración y técnica vocal',
     descripcion: 'Técnica vocal, interpretación y confianza en tu voz.',
     aprendizaje: 'Respiración, técnica vocal e interpretación',
     lecciones: ['Respiración y técnica vocal.', 'Afinación y expresión al cantar.', 'Interpretación y confianza con tu repertorio.'],
@@ -152,9 +159,8 @@ export const cursos: Curso[] = [
 
 // Lo que es igual en todos los cursos se muestra una sola vez, debajo del selector.
 export const datosComunes: Dato[] = publicables([
-  { icono: 'personas', texto: 'Clases grupales' },
-  { icono: 'nota', texto: 'Instrumentos en el aula' },
-  { icono: 'corazon', texto: 'Para niños, jóvenes y adultos' }
+  { icono: 'personas', texto: 'Grupos de hasta 6 alumnos' },
+  { icono: 'corazon', texto: 'Niños desde los 7 años, jóvenes y adultos' }
 ]);
 
 export type Docente = {
@@ -167,7 +173,7 @@ export const docentes: Docente[] = [
     id: 'percy-conde', nombre: 'Percy Conde Ramos', area: 'Guitarra, guitarra eléctrica, requinto y ukelele', cursos: ['guitarra', 'guitarra-electrica', 'requinto', 'ukelele'], foto: percyConde,
     bio: 'Licenciado como Artista Profesional en Música y licenciado en Educación Artística, especialidad Música. Enseña técnica de guitarra, lectura musical e interpretación a niños, jóvenes y adultos.',
     experiencia: [
-      'Desde 2018 · Academia de Música Prodigios. Talleres de guitarra y ensamble instrumental.',
+      'Desde 2019 · Academia de Música Prodigios. Talleres de guitarra y ensamble instrumental.',
       '2019 · I.E.E. Francisco Antonio de Zela. Talleres de guitarra y ensamble de guitarras en secundaria.',
       '2018 · I.E. Coronel Bolognesi. Talleres de guitarra y ensamble de instrumentos andinos en secundaria.',
       '2017 · I.E. María Ugarteche de Mac Lean. Talleres de guitarra y ensamble de guitarras en primaria y secundaria.'
@@ -183,7 +189,7 @@ export const docentes: Docente[] = [
 export const metodo = [
   { titulo: 'Escuchar', texto: 'Conocer tu experiencia, tus gustos y lo que quieres aprender.' },
   { titulo: 'Practicar', texto: 'Conectar la técnica con las canciones y el repertorio que vas descubriendo.' },
-  { titulo: 'Compartir', texto: 'Aprender a interpretar, ganar confianza y disfrutar haciendo música.' }
+  { titulo: 'Compartir', texto: 'Tocar para otros y ganar confianza: los alumnos se presentan más de dos veces al año.' }
 ];
 
 export type Foto = { id: string; titulo: string; categoria: 'clases' | 'instrumentos' | 'voz'; foto: ImageMetadata; alt: string; posicion?: string };
@@ -200,27 +206,42 @@ export const galeria: Foto[] = [
   { id: 'partituras', titulo: 'Tiempo de estudio', categoria: 'instrumentos', foto: partituraPiano, alt: 'Partitura abierta sobre un teclado', posicion: '72% 50%' }
 ];
 
+// Precios en soles, tomados del afiche de la academia (diciembre de 2026).
+// Cada descuento lleva el total a pagar; el ahorro se calcula frente a dos mensualidades.
+export const soles = (monto: number) => `S/\u00a0${monto}`;
+export const precios = {
+  matricula: 20,
+  mensualidad: 180,
+  descuentos: [
+    { icono: 'nota', titulo: 'Dos cursos', detalle: 'Un alumno que lleva dos cursos', total: 340 },
+    { icono: 'personas', titulo: 'Dos alumnos', detalle: 'Dos personas que se inscriben juntas', total: 340 },
+    { icono: 'reloj', titulo: 'Dos meses', detalle: 'Dos meses pagados juntos', total: 320 }
+  ]
+} as const;
+
 export type Pregunta = Prueba & { pregunta: string; respuesta: string };
 
 export const preguntas: Pregunta[] = [
-  { pregunta: '¿Hay clases para niños, jóvenes y adultos?', respuesta: 'Sí. Prodigios ofrece opciones para distintas edades. Al escribirnos, indícanos la edad del alumno para orientarte mejor.' },
+  { pregunta: '¿Hay clases para niños, jóvenes y adultos?', respuesta: 'Sí. Recibimos alumnos desde los 7 años y hay clases para adultos en todos los cursos.' },
   { pregunta: '¿Necesito experiencia previa?', respuesta: 'No es necesario empezar con experiencia. Puedes contarnos si estás comenzando desde cero o si ya has estudiado música antes.' },
   { pregunta: '¿Y si todavía no sé qué curso elegir?', respuesta: 'Puedes escribirnos aunque aún no lo tengas decidido. Cuéntanos qué te interesa o qué buscas aprender y podremos orientarte entre las opciones disponibles.' }
 ];
 
 export const preguntasInicio: Pregunta[] = publicables([
-  { pregunta: '¿Necesito tener mi propio instrumento?', respuesta: 'No para asistir a clase: en la academia hay instrumentos para practicar.' },
-  { pregunta: '¿Las clases son individuales o grupales?', respuesta: 'Son grupales y presenciales, con atención a cada alumno: el profesor parte de tu nivel, corrige tu técnica durante la clase y te propone ejercicios y repertorio según tu avance.' },
-  { pregunta: '¿Desde qué edad se puede empezar?', respuesta: 'Recibimos niños, jóvenes y adultos. Escríbenos con la edad del alumno y te orientamos.' },
-  { pregunta: '¿Hay una clase de prueba?', respuesta: '[Confirmar si la primera clase es gratuita y cómo se reserva.]', prueba: true },
-  { pregunta: '¿Se pueden recuperar las clases perdidas?', respuesta: '[Confirmar si se recuperan, con cuánto aviso y en qué plazo.]', prueba: true }
+  { pregunta: '¿Necesito tener mi propio instrumento?', respuesta: 'Depende del curso. Para piano, guitarra, requinto, ukelele y violín hay instrumentos en la academia. Para guitarra eléctrica, viola y violoncelo debes traer el tuyo. Para canto no necesitas ninguno.' },
+  { pregunta: '¿Cuánto cuestan las clases?', respuesta: `La mensualidad es de ${soles(precios.mensualidad)} y la matrícula, de ${soles(precios.matricula)}. Hay descuentos por llevar dos cursos, por inscribir a dos alumnos y por pagar dos meses juntos.` },
+  { pregunta: '¿Las clases son individuales o grupales?', respuesta: 'Son grupales y presenciales, con un máximo de 6 alumnos por horario. El profesor parte de tu nivel, corrige tu técnica durante la clase y te propone ejercicios y repertorio según tu avance.' },
+  { pregunta: '¿Desde qué edad se puede empezar?', respuesta: 'Desde los 7 años. También hay clases para jóvenes y adultos en todos los cursos.' },
+  { pregunta: '¿Hay una clase de prueba?', respuesta: 'Sí, y es gratis. Escríbenos por WhatsApp y te sugerimos un horario para que vengas.' },
+  { pregunta: '¿Se pueden recuperar las clases perdidas?', respuesta: 'Sí, una clase al mes, si avisas por lo menos dos días antes.' },
+  { pregunta: '¿Cómo elijo mi horario?', respuesta: 'Eliges un bloque fijo de los publicados en cada curso; por ejemplo, lunes, miércoles y viernes de 4:00 a 5:00. Puedes empezar cualquier día.' }
 ]);
 
-// Tomado de la ficha de Google de la academia (23/12/2026); falta que la academia lo confirme.
+// Confirmado por la academia (24/12/2026).
 export const horarios = publicables<Prueba & { dias: string; horas: string }>([
-  { dias: 'Lunes a viernes', horas: '9:00 a. m. – 8:00 p. m.', prueba: true },
-  { dias: 'Sábado', horas: '9:00 a. m. – 5:00 p. m.', prueba: true },
-  { dias: 'Domingo', horas: 'Cerrado', prueba: true }
+  { dias: 'Lunes a viernes', horas: '9:00 a. m. – 8:00 p. m.' },
+  { dias: 'Sábado', horas: '9:00 a. m. – 5:00 p. m.' },
+  { dias: 'Domingo', horas: 'Cerrado' }
 ]);
 
 // Publicar solo testimonios reales y con permiso de quien los da.

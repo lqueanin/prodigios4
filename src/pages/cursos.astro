@@ -3,15 +3,17 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icono, { type NombreIcono } from '../components/Icono.astro';
 import SelectorCursos from '../components/SelectorCursos.astro';
+import Precios from '../components/Precios.astro';
+import Inscripcion from '../components/Inscripcion.astro';
 import Cierre from '../components/Cierre.astro';
 import { fotos, whatsapp } from '../data/academia';
 const organizacion: [string, string, NombreIcono][] = [
   ['Objetivos del alumno', 'Tu experiencia, tus gustos y lo que quieres aprender.', 'objetivo'],
   ['Práctica musical', 'Práctica y técnica conectadas con el instrumento o la voz.', 'nota'],
-  ['Atención a cada alumno', 'Compartes la clase con el grupo, y el profesor corrige tu técnica y adapta los ejercicios a tu nivel.', 'progreso']
+  ['Atención a cada alumno', 'Compartes la clase con un máximo de 5 compañeros, y el profesor corrige tu técnica y adapta los ejercicios a tu nivel.', 'progreso']
 ];
 ---
-<Base pagina="cursos" titulo="Cursos" descripcion="Cursos y horarios de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto en Tacna. Clases presenciales para niños, jóvenes y adultos.">
+<Base pagina="cursos" titulo="Cursos" descripcion="Cursos, horarios y precios de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto en Tacna. Clases presenciales para niños, jóvenes y adultos.">
 
   <!-- Apertura breve: quien llega aquí ya quiere ver los cursos, el selector va inmediatamente -->
   <section class="apertura" aria-labelledby="titulo">
@@ -28,7 +30,9 @@ const organizacion: [string, string, NombreIcono][] = [
     </div>
   </section>
 
-  <section class="section on-cream" aria-labelledby="organizacion-titulo">
+  <Precios />
+
+  <section class="section" aria-labelledby="organizacion-titulo">
     <div class="wrap org-grid">
       <div class="photo org-foto" data-reveal="img">
         <Image src={fotos.comunidad} alt="Ensamble de guitarras de la academia durante una presentación" widths={[600, 900, 1200]} sizes="(min-width: 900px) 45vw, 100vw" loading="lazy" />
@@ -46,6 +50,8 @@ const organizacion: [string, string, NombreIcono][] = [
       </div>
     </div>
   </section>
+
+  <Inscripcion />
 
   <Cierre kicker="Cupos" titulo="Encuentra tu <em>horario</em>" texto="¿Ya viste un horario que te acomoda? Escríbenos y te confirmamos si hay cupo. Si aún dudas entre cursos, te ayudamos a elegir." />
 </Base>
