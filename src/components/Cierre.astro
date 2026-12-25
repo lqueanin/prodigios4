@@ -17,6 +17,7 @@ const { titulo, texto, kicker = 'Consultas', formulario = false } = Astro.props;
       <p class="kicker">{kicker}</p>
       <h2 id="cierre-titulo" set:html={titulo} />
       <p class="lead">{texto}</p>
+      <div class="cierre-bloque">
       <div class="cierre-actions">
         <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} /><span>Escríbenos<span class="btn-resto"> por WhatsApp</span></span></a>
         <a class="link" href={formulario ? '#consulta-rapida' : 'contacto.html#formulario'}>Usar el formulario</a>
@@ -35,6 +36,7 @@ const { titulo, texto, kicker = 'Consultas', formulario = false } = Astro.props;
           <dl>{horarios.map((h) => <div><dt>{h.dias}</dt><dd>{h.horas}</dd></div>)}</dl>
         </div>
       )}
+      </div>
     </div>
     {formulario && <FormularioRapido />}
   </div>
@@ -49,6 +51,9 @@ const { titulo, texto, kicker = 'Consultas', formulario = false } = Astro.props;
   .cierre-foto::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0%, rgb(9 10 9 / .55) 40%, rgb(9 10 9 / .2) 100%); }
   .cierre h2 { margin-bottom: 22px; max-width: 13ch; }
   .cierre h2 :global(em) { color: var(--gold); }
+  /* Los botones marcan el ancho; la sede y el horario se ajustan a él */
+  .cierre-bloque { width: fit-content; max-width: 100%; }
+  .cierre-lugar, .cierre-horario { width: 0; min-width: 100%; }
   .cierre-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 36px; }
   .cierre-lugar {
     display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 16px; margin-top: 32px; padding: 16px 22px; border-radius: 16px;

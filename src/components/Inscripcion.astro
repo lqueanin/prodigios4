@@ -1,0 +1,43 @@
+---
+// Los tres pasos para entrar a la academia, según lo que indicó la academia (diciembre de 2026).
+import Icono, { type NombreIcono } from './Icono.astro';
+import { whatsapp } from '../data/academia';
+const pasos: [string, string, NombreIcono][] = [
+  ['Escríbenos por WhatsApp', 'Cuéntanos qué curso te interesa y la edad del alumno. Te sugerimos un horario.', 'whatsapp'],
+  ['Ven a una clase de prueba gratis', 'La coordinamos contigo. En la ficha de cada curso verás si debes traer tu instrumento.', 'nota'],
+  ['Separa tu cupo', 'Lo haces por WhatsApp. Eliges un horario fijo y puedes empezar cualquier día.', 'check']
+];
+---
+<section class="section on-cream" id="inscripcion" aria-labelledby="inscripcion-titulo">
+  <div class="wrap">
+    <header class="head" data-reveal>
+      <div>
+        <p class="kicker">Inscripción</p>
+        <h2 id="inscripcion-titulo">Cómo <em>inscribirte</em></h2>
+      </div>
+    </header>
+    <ol class="pasos" role="list">
+      {pasos.map(([titulo, texto, icono], i) => (
+        <li data-reveal style={`--i:${i}`}>
+          <span class="ico"><Icono nombre={icono} size={22} /></span>
+          <h3>{titulo}</h3>
+          <p>{texto}</p>
+        </li>
+      ))}
+    </ol>
+    <a class="btn" href={whatsapp('Hola, quisiera coordinar una clase de prueba gratis en Prodigios.')} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={18} />Coordinar clase gratis</a>
+  </div>
+</section>
+
+<style>
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 0; margin: 0 0 32px; list-style: none; }
+  .pasos li { padding: 24px; border-radius: 14px; background: var(--white); box-shadow: 0 1px 0 var(--line); }
+  .pasos .ico { margin-bottom: 16px; }
+  .pasos h3 { margin-bottom: 6px; }
+  .pasos p { color: var(--muted); font-size: 16px; }
+  @media (max-width: 860px) {
+    .pasos { grid-template-columns: 1fr; gap: 10px; }
+    .pasos li { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; padding: 18px 16px; }
+    .pasos .ico { grid-row: span 2; margin: 0; }
+  }
+</style>

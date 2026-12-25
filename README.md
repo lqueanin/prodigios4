@@ -19,7 +19,7 @@ Cada push a `main` lo compila y publica Cloudflare en el Worker `prodigios4`:
 
 ## Estructura
 
-- `src/data/academia.ts`: todo el contenido (cursos, docentes, galería, contacto). Para editar textos, se cambia aquí.
+- `src/data/academia.ts`: todo el contenido (cursos, precios, docentes, galería, contacto). Para editar textos, se cambia aquí.
 - `src/components/`: header, footer, selector de cursos, método, docentes, galería y cierre.
 - `src/pages/`: las 6 páginas.
 - `src/styles/global.css`: paleta, tipografía y animaciones base.
@@ -27,4 +27,4 @@ Cada push a `main` lo compila y publica Cloudflare en el Worker `prodigios4`:
 
 ## Pendiente (contenido que el sitio no tiene)
 
-Origen de la academia (preguntar al dueño), horario de atención, precios, fotos reales de los cursos nuevos (las de guitarra eléctrica, requinto, ukelele, viola y violoncelo son generadas con IA), clase de prueba y testimonios autorizados. La sección de testimonios se quitó hasta que existan.
+Foto y biografía del fundador, fotos reales de los cursos nuevos (las de guitarra eléctrica, requinto, ukelele, viola y violoncelo son generadas con IA) y testimonios autorizados. La sección de testimonios se quitó hasta que existan.

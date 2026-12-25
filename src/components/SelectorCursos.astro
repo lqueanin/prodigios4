@@ -4,7 +4,7 @@
 // Sin JS se muestran todos los cursos uno tras otro.
 import { Image } from 'astro:assets';
 import Icono from './Icono.astro';
-import { cursos, datosComunes, docentes, whatsapp } from '../data/academia';
+import { cursos, datosComunes, docentes, etiquetaInstrumento, precios, soles, whatsapp } from '../data/academia';
 interface Props { completo?: boolean }
 const { completo = false } = Astro.props;
 const docenteDe = (id: string) => docentes.find((d) => d.cursos.includes(id))?.id;
@@ -31,6 +31,8 @@ const docenteDe = (id: string) => docentes.find((d) => d.cursos.includes(id))?.i
           <p class="ficha-lema">{c.lema}</p>
           <h3 class="ficha-titulo">{c.titulo}</h3>
           <p class="ficha-desc">{c.descripcion}</p>
+          <p class="ficha-precio"><strong>{soles(precios.mensualidad)}</strong> al mes <a href={completo ? '#precios' : 'cursos.html#precios'}>Matrícula y descuentos</a></p>
+          <p class:list={['instrumento', { 'is-propio': c.instrumento === 'propio' }]}><Icono nombre={c.instrumento === 'propio' ? 'nota' : 'check'} size={16} />{etiquetaInstrumento[c.instrumento]}</p>
 
           <div class="ficha-aprende">
             <p class="ficha-sub">Qué aprenderás</p>
@@ -116,6 +118,13 @@ const docenteDe = (id: string) => docentes.find((d) => d.cursos.includes(id))?.i
   .ficha-lema { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text); }
   .ficha-titulo { font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.045em; line-height: 1; }
   .ficha-desc { color: var(--muted); font-size: 16px; line-height: 1.5; }
+  .ficha-precio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: 16px; }
+  .ficha-precio strong { font-size: 26px; font-weight: 760; letter-spacing: -.035em; line-height: 1.2; }
+  .ficha-precio a { padding-block: 4px; font-size: 14px; font-weight: 700; color: var(--gold-text); text-decoration: underline; text-underline-offset: 3px; }
+  .ficha-precio a:hover { color: var(--ink); }
+  .instrumento { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 6px 13px 6px 10px; border: 1px solid transparent; border-radius: 999px; background: var(--cream); font-size: 14px; font-weight: 600; }
+  .instrumento :global(svg) { flex: none; color: var(--gold-text); }
+  .instrumento.is-propio { border-color: var(--gold); background: none; }
   .ficha-aprende { margin-top: 4px; padding: 14px 16px; border-radius: 12px; background: var(--paper); }
   .ficha-sub { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
   .ficha-aprende-txt { font-size: 15px; color: var(--muted); }
