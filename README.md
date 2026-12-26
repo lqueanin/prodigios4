@@ -19,7 +19,10 @@ Cada push a `main` lo compila y publica Cloudflare en el Worker `prodigios4`:
 
 ## Estructura
 
-- `src/data/academia.ts`: todo el contenido (cursos, precios, docentes, galería, contacto). Para editar textos, se cambia aquí.
+- `src/data/academia.ts`: todo el contenido (cursos, precios, director, docentes, galería, contacto). Para editar textos, se cambia aquí.
+- `src/data/seo.ts`: datos estructurados para Google; se arman solos con el contenido.
+- `src/components/Marca.astro`: logo del encabezado y el pie; las letras están en `src/assets/marca/`.
+- `public/`: logo, ícono, vista previa al compartir (`vista-previa.jpg`), `robots.txt` y caché.
 - `src/components/`: header, footer, selector de cursos, método, docentes, galería y cierre.
 - `src/pages/`: las 6 páginas.
 - `src/styles/global.css`: paleta, tipografía y animaciones base.
@@ -27,4 +30,4 @@ Cada push a `main` lo compila y publica Cloudflare en el Worker `prodigios4`:
 
 ## Pendiente (contenido que el sitio no tiene)
 
-Foto y biografía del fundador, fotos reales de los cursos nuevos (las de guitarra eléctrica, requinto, ukelele, viola y violoncelo son generadas con IA) y testimonios autorizados. La sección de testimonios se quitó hasta que existan.
+Fotos reales de los cursos nuevos (las de guitarra eléctrica, requinto, ukelele, viola y violoncelo son generadas con IA) y testimonios autorizados. La sección de testimonios se quitó hasta que existan.

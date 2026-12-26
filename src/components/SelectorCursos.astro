@@ -23,7 +23,7 @@ const docenteDe = (id: string) => docentes.find((d) => d.cursos.includes(id))?.i
     {cursos.map((c, i) => (
       <article class:list={['panel', { 'is-active': i === 0 }]} id={`curso-${c.id}`} role="tabpanel" aria-labelledby={`tab-${c.id}`} data-panel={c.id}>
         <div class="photo panel-photo">
-          <Image src={c.foto} alt={c.alt} widths={[360, 540, 718]} sizes="(min-width: 960px) 52vw, 100vw"
+          <Image src={c.foto} alt={c.alt} widths={[360, 540, 718, 960, 1200, 1436]} sizes="(min-width: 960px) 52vw, 100vw"
             loading={i === 0 ? 'eager' : 'lazy'} style={`object-position:${c.posicion ?? 'center'}`} />
         </div>
 
@@ -31,7 +31,7 @@ const docenteDe = (id: string) => docentes.find((d) => d.cursos.includes(id))?.i
           <p class="ficha-lema">{c.lema}</p>
           <h3 class="ficha-titulo">{c.titulo}</h3>
           <p class="ficha-desc">{c.descripcion}</p>
-          <p class="ficha-precio"><strong>{soles(precios.mensualidad)}</strong> al mes <a href={completo ? '#precios' : 'cursos.html#precios'}>Matrícula y descuentos</a></p>
+          <p class="ficha-precio"><strong>{soles(precios.mensualidad)}</strong> al mes <a href={completo ? '#precios' : '/cursos#precios'}>Matrícula y descuentos</a></p>
           <p class:list={['instrumento', { 'is-propio': c.instrumento === 'propio' }]}><Icono nombre={c.instrumento === 'propio' ? 'nota' : 'check'} size={16} />{etiquetaInstrumento[c.instrumento]}</p>
 
           <div class="ficha-aprende">
@@ -50,8 +50,8 @@ const docenteDe = (id: string) => docentes.find((d) => d.cursos.includes(id))?.i
               <Icono nombre="whatsapp" size={18} />Consultar {c.titulo.toLowerCase()}
             </a>
             {completo
-              ? <a class="link" href={`profesores.html#${docenteDe(c.id) ?? ''}`}>Ver profesor</a>
-              : <a class="link" href={`cursos.html#${c.id}`}>Ver horarios</a>}
+              ? <a class="link" href={`/profesores#${docenteDe(c.id) ?? ''}`}>Ver profesor</a>
+              : <a class="link" href={`/cursos#${c.id}`}>Ver horarios</a>}
           </div>
         </div>
 

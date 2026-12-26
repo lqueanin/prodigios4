@@ -4,8 +4,9 @@ import Base from '../layouts/Base.astro';
 import Icono from '../components/Icono.astro';
 import Cierre from '../components/Cierre.astro';
 import { cursos, docentes } from '../data/academia';
+import { equipo } from '../data/seo';
 ---
-<Base pagina="profesores" titulo="Profesores" descripcion="Conoce al equipo docente de la Academia de Música Prodigios en Tacna: formación y trayectoria de nuestros profesores de piano, guitarra, violín, viola, violoncelo y canto.">
+<Base pagina="profesores" titulo="Profesores de música en Tacna · Academia Prodigios" descripcion="Conoce a los profesores de piano, guitarra, canto, violín, viola y violoncelo de la Academia de Música Prodigios en Tacna: su formación y experiencia." datos={equipo}>
 
   <section class="apertura" aria-labelledby="titulo">
     <div class="wrap apertura-grid">
@@ -39,7 +40,7 @@ import { cursos, docentes } from '../data/academia';
                   })}</ul>
                 </details>
               )}
-              <a class="link perfil-btn" href={`cursos.html#${d.cursos[0]}`}>{d.cursos.length > 1 ? 'Ver cursos y horarios' : `Ver curso de ${d.area.toLowerCase()}`}</a>
+              <a class="link perfil-btn" href={`/cursos#${d.cursos[0]}`}>{d.cursos.length > 1 ? 'Ver cursos y horarios' : `Ver curso de ${d.area.toLowerCase()}`}</a>
             </div>
           </article>
         ))}
@@ -54,7 +55,7 @@ import { cursos, docentes } from '../data/academia';
         <h2 id="apoyo-titulo">Seguimiento del aprendizaje</h2>
         <p class="lead apoyo-lead">Aprender lleva práctica y tiempo. En Prodigios trabajamos contigo para que entiendas lo que tocas, disfrutes del proceso y avances con confianza.</p>
       </div>
-      <a class="btn btn-ink" href="contacto.html#formulario" data-reveal style="--i:1">Consulta tu próxima clase</a>
+      <a class="btn btn-ink" href="/contacto#formulario" data-reveal style="--i:1">Consulta tu próxima clase</a>
     </div>
   </section>
 

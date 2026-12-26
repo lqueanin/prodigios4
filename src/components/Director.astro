@@ -1,0 +1,35 @@
+---
+// Presentación del director. Los datos se cambian en src/data/academia.ts.
+import { Image } from 'astro:assets';
+import { director } from '../data/academia';
+---
+<section class="section" id="director" aria-labelledby="director-titulo">
+  <div class="wrap director-grid">
+    <div class="director-texto" data-reveal>
+      <p class="kicker">{director.cargo}</p>
+      <h2 id="director-titulo">{director.nombre}</h2>
+      <p class="director-bio">{director.bio}</p>
+      <ul role="list">
+        {director.trayectoria.map((t) => <li><strong>{t.titulo}</strong><span>{t.detalle}</span></li>)}
+      </ul>
+    </div>
+    <div class="photo director-foto" data-reveal="img">
+      <Image src={director.foto} alt={director.alt} widths={[360, 640, 1088]} sizes="(min-width: 900px) 36vw, 100vw" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .director-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .director-texto { max-width: 640px; }
+  .director-bio { margin-top: 22px; font-size: clamp(19px, 1.6vw, 23px); font-weight: 500; line-height: 1.5; letter-spacing: -.01em; }
+  .director-texto ul { display: grid; gap: 18px; margin: 32px 0 0; }
+  .director-texto li { display: grid; gap: 2px; }
+  .director-texto li strong { font-size: 18px; font-weight: 720; letter-spacing: -.02em; }
+  .director-texto li span { color: var(--muted); font-size: 16px; }
+  .director-foto { aspect-ratio: 1088 / 1445; border-radius: 12px; }
+  @media (max-width: 900px) {
+    .director-grid { grid-template-columns: minmax(0, 1fr); }
+    .director-foto { order: -1; width: 100%; max-width: 480px; }
+  }
+</style>

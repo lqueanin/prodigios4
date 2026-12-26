@@ -7,13 +7,14 @@ import Precios from '../components/Precios.astro';
 import Inscripcion from '../components/Inscripcion.astro';
 import Cierre from '../components/Cierre.astro';
 import { fotos, whatsapp } from '../data/academia';
+import { listaCursos } from '../data/seo';
 const organizacion: [string, string, NombreIcono][] = [
   ['Objetivos del alumno', 'Tu experiencia, tus gustos y lo que quieres aprender.', 'objetivo'],
   ['Práctica musical', 'Práctica y técnica conectadas con el instrumento o la voz.', 'nota'],
   ['Atención a cada alumno', 'Compartes la clase con un máximo de 5 compañeros, y el profesor corrige tu técnica y adapta los ejercicios a tu nivel.', 'progreso']
 ];
 ---
-<Base pagina="cursos" titulo="Cursos" descripcion="Cursos, horarios y precios de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto en Tacna. Clases presenciales para niños, jóvenes y adultos.">
+<Base pagina="cursos" titulo="Cursos de música en Tacna: horarios y precios · Prodigios" descripcion="Horarios y precios de los cursos de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto en Tacna. Primera clase de prueba gratis." datos={[listaCursos]}>
 
   <!-- Apertura breve: quien llega aquí ya quiere ver los cursos, el selector va inmediatamente -->
   <section class="apertura" aria-labelledby="titulo">
@@ -35,7 +36,7 @@ const organizacion: [string, string, NombreIcono][] = [
   <section class="section" aria-labelledby="organizacion-titulo">
     <div class="wrap org-grid">
       <div class="photo org-foto" data-reveal="img">
-        <Image src={fotos.comunidad} alt="Ensamble de guitarras de la academia durante una presentación" widths={[600, 900, 1200]} sizes="(min-width: 900px) 45vw, 100vw" loading="lazy" />
+        <Image src={fotos.comunidad} alt="Ensamble de guitarras de la academia durante una presentación" widths={[600, 900, 1200, 1500, 1942]} sizes="(min-width: 900px) 78vw, 180vw" loading="lazy" />
       </div>
       <div data-reveal style="--i:1">
         <p class="kicker">Aprender en Prodigios</p>

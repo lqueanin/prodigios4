@@ -5,16 +5,19 @@ import type { ImageMetadata } from 'astro';
 import heroViolin from '../assets/fotos/hero-violin.png';
 import comunidad from '../assets/fotos/comunidad.png';
 import partituraPiano from '../assets/fotos/partitura-piano.png';
-import cursoPiano from '../assets/fotos/curso-piano.png';
-import cursoGuitarra from '../assets/fotos/curso-guitarra.png';
-import cursoViolin from '../assets/fotos/curso-violin.png';
-import cursoCanto from '../assets/fotos/curso-canto.png';
+import cursoPiano from '../assets/fotos/curso-piano.webp';
+import cursoGuitarra from '../assets/fotos/curso-guitarra.webp';
+import cursoViolin from '../assets/fotos/curso-violin.webp';
+import cursoCanto from '../assets/fotos/curso-canto.webp';
 import cursoGuitarraElectrica from '../assets/fotos/curso-guitarra-electrica.jpg';
 import cursoRequinto from '../assets/fotos/curso-requinto.jpg';
 import cursoUkelele from '../assets/fotos/curso-ukelele.jpg';
 import cursoViola from '../assets/fotos/curso-viola.jpg';
 import cursoVioloncelo from '../assets/fotos/curso-violoncelo.jpg';
 import freddyValle from '../assets/fotos/freddy-valle.webp';
+import anthonyAraoz from '../assets/fotos/anthony-araoz.webp';
+import luisRamos from '../assets/fotos/luis-ramos.webp';
+import williamTorres from '../assets/fotos/william-torres.webp';
 import percyConde from '../assets/fotos/percy-conde.webp';
 
 type Prueba = { prueba?: boolean };
@@ -34,12 +37,12 @@ export const whatsapp = (mensaje = 'Hola, quisiera información sobre los cursos
   `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 
 export const paginas = [
-  { key: 'inicio', label: 'Inicio', href: 'index.html' },
-  { key: 'cursos', label: 'Cursos', href: 'cursos.html' },
-  { key: 'nosotros', label: 'Nosotros', href: 'nosotros.html' },
-  { key: 'profesores', label: 'Profesores', href: 'profesores.html' },
-  { key: 'galeria', label: 'Galería', href: 'galeria.html' },
-  { key: 'contacto', label: 'Contacto', href: 'contacto.html' }
+  { key: 'inicio', label: 'Inicio', href: '/' },
+  { key: 'cursos', label: 'Cursos', href: '/cursos' },
+  { key: 'nosotros', label: 'Nosotros', href: '/nosotros' },
+  { key: 'profesores', label: 'Profesores', href: '/profesores' },
+  { key: 'galeria', label: 'Galería', href: '/galeria' },
+  { key: 'contacto', label: 'Contacto', href: '/contacto' }
 ] as const;
 
 export type Dato = Prueba & { icono: 'personas' | 'nota' | 'reloj' | 'corazon'; texto: string };
@@ -163,6 +166,17 @@ export const datosComunes: Dato[] = publicables([
   { icono: 'corazon', texto: 'Niños desde los 7 años, jóvenes y adultos' }
 ]);
 
+// Datos enviados por la academia (26/12/2026). El letrero del fondo de la foto es intencional: no recortarlo.
+export const director = {
+  nombre: 'Anthony Araoz', cargo: 'Director', foto: anthonyAraoz, alt: 'Anthony Araoz, director de la Academia de Música Prodigios',
+  bio: 'Cantante y compositor de Tacna, con más de 20 años de trayectoria artística en diferentes orquestas.',
+  trayectoria: [
+    { titulo: 'Bachiller como Artista Profesional', detalle: 'Medalla de oro a la mejor propuesta artística de la ESFAP.' },
+    { titulo: 'Academia de Música Prodigios', detalle: 'Director en la actualidad.' },
+    { titulo: 'La Orquesta de Oro', detalle: 'Representante de la orquesta.' }
+  ]
+};
+
 export type Docente = {
   id: string; nombre: string; area: string; cursos: string[]; foto?: ImageMetadata; iniciales?: string; bio: string; experiencia?: string[];
 };
@@ -179,9 +193,9 @@ export const docentes: Docente[] = [
       '2017 · I.E. María Ugarteche de Mac Lean. Talleres de guitarra y ensamble de guitarras en primaria y secundaria.'
     ]
   },
-  { id: 'luis-ramos', nombre: 'Luis Rey Joel Ramos Calderon', area: 'Canto', cursos: ['canto'], iniciales: 'LR', bio: 'Licenciado como Artista Profesional en Música.' },
+  { id: 'luis-ramos', nombre: 'Luis Rey Joel Ramos Calderon', area: 'Canto', cursos: ['canto'], foto: luisRamos, bio: 'Licenciado como Artista Profesional en Música.' },
   {
-    id: 'william-torres', nombre: 'William Torres Payehuanca', area: 'Violín, viola y violoncelo', cursos: ['violin', 'viola', 'violoncelo'], iniciales: 'WT',
+    id: 'william-torres', nombre: 'William Torres Payehuanca', area: 'Violín, viola y violoncelo', cursos: ['violin', 'viola', 'violoncelo'], foto: williamTorres,
     bio: 'Artista profesional egresado de la ESFAP Francisco Laso. En Prodigios enseña violín, viola y violoncelo, y acerca a sus alumnos al repertorio de cuerdas. Fundó el Ensamble de Música Antigua «Passione» y promueve el estudio de la música antigua en Tacna. Ha dirigido eventos de difusión de música clásica y contemporánea en Tacna y Arica.'
   }
 ];
