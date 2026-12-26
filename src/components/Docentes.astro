@@ -6,7 +6,7 @@ import { docentes } from '../data/academia';
 <ul class="docentes" role="list">
   {docentes.map((d, i) => (
     <li data-reveal style={`--i:${i}`}>
-      <a class="fila" href={`profesores.html#${d.id}`}>
+      <a class="fila" href={`/profesores#${d.id}`}>
         <span class="avatar">
           {d.foto
             ? <Image src={d.foto} alt="" width={144} height={144} loading="lazy" />

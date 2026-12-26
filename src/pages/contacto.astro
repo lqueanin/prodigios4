@@ -4,13 +4,14 @@ import Acordeon from '../components/Acordeon.astro';
 import FormularioRapido from '../components/FormularioRapido.astro';
 import Icono from '../components/Icono.astro';
 import { contacto, preguntas, whatsapp } from '../data/academia';
+import { faq } from '../data/seo';
 const ayudas = [
   ['Curso', 'El instrumento que te interesa, canto o si todavía no estás seguro.'],
   ['Alumno', 'Edad y si ya tiene experiencia musical.'],
   ['Disponibilidad', 'Qué días u horarios te resultarían más cómodos.']
 ];
 ---
-<Base pagina="contacto" titulo="Contacto" descripcion="Escríbenos para consultar cupos en las clases de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto en Tacna. Brasil 1318, Tacna.">
+<Base pagina="contacto" titulo="Contacto y ubicación en Tacna · Academia Prodigios" descripcion="Escríbenos por WhatsApp al 995 522 159 o visítanos en Brasil 1318, Tacna. Consulta cupos, horarios y tu clase de música de prueba gratis." datos={[faq(preguntas)]}>
 
   <!-- El formulario está a la vista desde el primer momento: aquí es donde se convierte -->
   <section class="ct" aria-labelledby="titulo" data-hide-wa>

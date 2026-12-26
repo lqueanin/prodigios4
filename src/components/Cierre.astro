@@ -10,7 +10,7 @@ const { titulo, texto, kicker = 'Consultas', formulario = false } = Astro.props;
 ---
 <section class:list={['cierre on-dark', { 'con-form': formulario }]} aria-labelledby="cierre-titulo" data-hide-wa>
   <div class="cierre-foto" aria-hidden="true">
-    <Image src={fotos.partituraPiano} alt="" widths={[640, 1000, 1400]} sizes="(min-width: 900px) 50vw, 100vw" loading="lazy" />
+    <Image src={fotos.partituraPiano} alt="" widths={[640, 1000, 1400, 1983]} sizes="(min-width: 900px) 120vw, 250vw" loading="lazy" />
   </div>
   <div class="wrap cierre-grid">
     <div class="cierre-copy" data-reveal>
@@ -20,7 +20,7 @@ const { titulo, texto, kicker = 'Consultas', formulario = false } = Astro.props;
       <div class="cierre-bloque">
       <div class="cierre-actions">
         <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} /><span>Escríbenos<span class="btn-resto"> por WhatsApp</span></span></a>
-        <a class="link" href={formulario ? '#consulta-rapida' : 'contacto.html#formulario'}>Usar el formulario</a>
+        <a class="link" href={formulario ? '#consulta-rapida' : '/contacto#formulario'}>Usar el formulario</a>
       </div>
       <a class="cierre-lugar" href={contacto.maps} target="_blank" rel="noopener noreferrer" data-reveal style="--i:2">
         <span class="cierre-pin"><Icono nombre="pin" size={22} /></span>

@@ -9,14 +9,15 @@ import Testimonios from '../components/Testimonios.astro';
 import Acordeon from '../components/Acordeon.astro';
 import Cierre from '../components/Cierre.astro';
 import { fotos, galeria, preguntasInicio, whatsapp } from '../data/academia';
+import { faq } from '../data/seo';
 const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin-interpretacion', 'piano-detalle', 'partituras'].map((id) => galeria.find((f) => f.id === id)!);
 ---
-<Base pagina="inicio" titulo="Inicio" descripcion="Academia de Música Prodigios en Tacna. Clases presenciales de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto para niños, jóvenes y adultos.">
+<Base pagina="inicio" titulo="Academia de Música Prodigios · Clases de música en Tacna" descripcion="Clases de piano, guitarra, violín, canto y más en Tacna, para niños desde los 7 años, jóvenes y adultos. Grupos de hasta 6 alumnos y clase de prueba gratis." datos={[faq(preguntasInicio)]}>
 
   <!-- 1 · Hero: la foto real de los alumnos es la prueba; el texto la acompaña -->
   <section class="hero on-dark" aria-labelledby="hero-titulo">
     <div class="hero-foto">
-      <Image src={fotos.heroViolin} alt="Alumnos de violín de la academia tocando juntos en el aula" widths={[640, 960, 1280, 1916]} sizes="(min-width: 900px) 60vw, 100vw" loading="eager" fetchpriority="high" />
+      <Image src={fotos.heroViolin} alt="Alumnos de violín de la academia tocando juntos en el aula" widths={[640, 960, 1280, 1916]} sizes="(min-width: 900px) 100vw, 145vw" loading="eager" fetchpriority="high" />
     </div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -54,13 +55,13 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
   <section class="section on-cream academia" aria-labelledby="academia-titulo">
     <div class="academia-grid">
       <div class="photo academia-foto" data-reveal="img">
-        <Image src={fotos.comunidad} alt="Ensamble de guitarras de la academia durante una presentación" widths={[640, 960, 1400]} sizes="(min-width: 900px) 58vw, 100vw" loading="lazy" />
+        <Image src={fotos.comunidad} alt="Ensamble de guitarras de la academia durante una presentación" widths={[640, 960, 1400, 1942]} sizes="(min-width: 900px) 75vw, 180vw" loading="lazy" />
       </div>
       <div class="academia-copy" data-reveal style="--i:1">
         <p class="kicker">Nosotros</p>
         <h2 id="academia-titulo">La academia</h2>
         <p class="lead">Desde hace siete años formamos músicos en Tacna, con un equipo de profesores estable. Algunos de nuestros alumnos han ingresado a escuelas de música dentro y fuera de la ciudad.</p>
-        <a class="link" href="nosotros.html#historia">Conoce nuestra historia</a>
+        <a class="link" href="/nosotros#historia">Conoce nuestra historia</a>
       </div>
     </div>
   </section>
@@ -72,7 +73,7 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
         <p class="kicker">Nuestros profesores</p>
         <h2 id="docentes-titulo">Equipo docente</h2>
         <p class="lead">Conoce a quienes te acompañarán en tu aprendizaje musical.</p>
-        <a class="link" href="profesores.html">Ver todos los profesores</a>
+        <a class="link" href="/profesores">Ver todos los profesores</a>
       </header>
       <Docentes />
     </div>
@@ -88,7 +89,7 @@ const fotosInicio = ['en-compania', 'voz-expresion', 'guitarra-detalle', 'violin
           <p class="lead">Presentaciones, clases y actividades de nuestra comunidad.</p>
         </div>
         <div class="head-aside">
-          <a class="link" href="galeria.html">Ver galería</a>
+          <a class="link" href="/galeria">Ver galería</a>
         </div>
       </header>
       <Galeria fotos={fotosInicio} />

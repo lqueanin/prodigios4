@@ -10,7 +10,7 @@ import { fotos, galeria, cursos } from '../data/academia';
 const violin = cursos.find((c) => c.id === 'violin')!;
 const actividades = ['violin-interpretacion', 'guitarra-detalle', 'voz-expresion'].map((id) => galeria.find((f) => f.id === id)!);
 ---
-<Base pagina="nosotros" titulo="Nosotros" descripcion="Conoce Prodigios, una academia de música en Tacna. Clases presenciales de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto con un acompañamiento cercano.">
+<Base pagina="nosotros" titulo="Nuestra academia de música en Tacna · Prodigios" descripcion="Conoce la historia de Prodigios, a su director, Anthony Araoz, y cómo enseñamos música en Tacna desde hace siete años a niños, jóvenes y adultos.">
 
   <!-- Apertura: texto y fotografía juntos en la primera vista -->
   <section class="apertura nos-apertura" aria-labelledby="titulo">
@@ -20,12 +20,12 @@ const actividades = ['violin-interpretacion', 'guitarra-detalle', 'voz-expresion
         <h1 id="titulo" class="in" style="--d:1">Sobre <em>Prodigios</em></h1>
         <p class="lead in" style="--d:2">Somos Prodigios, una academia de música en Tacna. Acompañamos a niños, jóvenes y adultos a encontrar su sonido, con clases presenciales y atención cercana.</p>
         <div class="apertura-actions in" style="--d:3">
-          <a class="btn" href="cursos.html">Explora los cursos</a>
+          <a class="btn" href="/cursos">Explora los cursos</a>
           <a class="link" href="#historia">Nuestra historia</a>
         </div>
       </div>
       <div class="photo nos-ap-foto in" style="--d:2">
-        <Image src={fotos.comunidad} alt="Ensamble de guitarras de la academia durante una presentación" widths={[640, 960, 1400]} sizes="(min-width: 900px) 55vw, 100vw" loading="eager" fetchpriority="high" />
+        <Image src={fotos.comunidad} alt="Ensamble de guitarras de la academia durante una presentación" widths={[640, 960, 1400, 1942]} sizes="(min-width: 900px) 60vw, 165vw" loading="eager" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -33,7 +33,7 @@ const actividades = ['violin-interpretacion', 'guitarra-detalle', 'voz-expresion
   <section class="section on-cream" id="historia" aria-labelledby="historia-titulo">
     <div class="wrap nos-formacion">
       <div class="photo nos-form-foto" data-reveal="img">
-        <Image src={violin.foto} alt={violin.alt} widths={[400, 718]} sizes="(min-width: 900px) 38vw, 100vw" loading="lazy" style="object-position:55% 50%" />
+        <Image src={violin.foto} alt={violin.alt} widths={[400, 718, 1080, 1436]} sizes="(min-width: 900px) 42vw, 100vw" loading="lazy" style="object-position:55% 50%" />
       </div>
       <div class="nos-texto" data-reveal style="--i:1">
         <p class="kicker">Nuestra historia</p>
@@ -62,7 +62,7 @@ const actividades = ['violin-interpretacion', 'guitarra-detalle', 'voz-expresion
         </div>
       </header>
       <Metodo oscuro />
-      <a class="link nos-equipo" href="profesores.html">Conoce al equipo docente</a>
+      <a class="link nos-equipo" href="/profesores">Conoce al equipo docente</a>
     </div>
   </section>
 
@@ -75,7 +75,7 @@ const actividades = ['violin-interpretacion', 'guitarra-detalle', 'voz-expresion
           <p class="lead">Lo que se practica en clase también se comparte: nuestros alumnos se presentan ante el público más de dos veces al año.</p>
         </div>
         <div class="head-aside">
-          <a class="link" href="galeria.html">Explora la galería</a>
+          <a class="link" href="/galeria">Explora la galería</a>
         </div>
       </header>
       <Galeria fotos={actividades} />

@@ -1,12 +1,12 @@
 ---
-import Icono from './Icono.astro';
+import Marca from './Marca.astro';
 import { paginas, cursos, contacto, whatsapp } from '../data/academia';
 ---
 <footer class="footer on-dark">
   <div class="wrap footer-top">
     <div class="footer-brand">
-      <a class="footer-logo" href="index.html" aria-label="Academia de Música Prodigios, ir al inicio">
-        <Icono nombre="nota" size={28} /><span>PRODIGIOS</span>
+      <a class="footer-logo" href="/" aria-label="Academia de Música Prodigios, ir al inicio">
+        <Marca id="marca-pie" />
       </a>
       <p>Clases presenciales de piano, guitarra, violín, viola, violoncelo, requinto, ukelele y canto para niños, jóvenes y adultos en Tacna.</p>
     </div>
@@ -16,13 +16,13 @@ import { paginas, cursos, contacto, whatsapp } from '../data/academia';
     </nav>
     <nav class="footer-cursos" aria-label="Cursos">
       <h2>Cursos</h2>
-      {cursos.map((c) => <a href={`cursos.html#${c.id}`}>{c.titulo}</a>)}
+      {cursos.map((c) => <a href={`/cursos#${c.id}`}>{c.titulo}</a>)}
     </nav>
     <div>
       <h2>Contacto</h2>
       <a href={contacto.maps} target="_blank" rel="noopener noreferrer">{contacto.direccion}</a>
       <a href={whatsapp()} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
-      <a href="contacto.html#formulario">Formulario de contacto</a>
+      <a href="/contacto#formulario">Formulario de contacto</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
@@ -38,7 +38,7 @@ import { paginas, cursos, contacto, whatsapp } from '../data/academia';
 <style>
   .footer { padding-top: 88px; border-top: 1px solid var(--line-dark); }
   .footer-top { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 48px; padding-bottom: 64px; }
-  .footer-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--gold); font-weight: 800; font-size: 22px; letter-spacing: -.05em; margin-bottom: 18px; }
+  .footer-logo { display: inline-flex; margin-bottom: 18px; }
   .footer-brand p { max-width: 34ch; font-size: 15px; }
   h2 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-dark); margin-bottom: 18px; }
   nav a, div > a { display: block; width: fit-content; padding: 5px 0; font-size: 15px; color: var(--white); opacity: .86; transition: opacity 200ms, color 200ms; }

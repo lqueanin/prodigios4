@@ -3,7 +3,8 @@
   "name": "prodigios4",
   "compatibility_date": "2026-12-08",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "not_found_handling": "404-page"
   },
   // Lo exige `wrangler preview`, que publica una vista previa de cada rama.
   "previews": {}

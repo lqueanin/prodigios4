@@ -5,7 +5,8 @@ import Icono from './Icono.astro';
 import { categorias, type Foto } from '../data/academia';
 interface Props { fotos: Foto[]; filtros?: boolean }
 const { fotos, filtros = false } = Astro.props;
-const grandes = await Promise.all(fotos.map((f) => getImage({ src: f.foto, width: Math.min(1600, f.foto.width), format: 'webp' })));
+// `sizes` sigue el ancho real de la foto recortada: las panorámicas desbordan su recuadro.
+const grandes = await Promise.all(fotos.map((f) => getImage({ src: f.foto, width: Math.min(1920, f.foto.width), format: 'webp' })));
 ---
 <div class="galeria" data-galeria>
   {filtros && (
@@ -21,7 +22,7 @@ const grandes = await Promise.all(fotos.map((f) => getImage({ src: f.foto, width
     {fotos.map((f, i) => (
       <li class="tile" data-cat={f.categoria} data-reveal="img" style={`--i:${i % 3}`}>
         <button type="button" class="tile-btn" data-ver={i} data-src={grandes[i].src} data-alt={f.alt} data-titulo={f.titulo} aria-haspopup="dialog" aria-label={`Ampliar: ${f.titulo}`}>
-          <Image src={f.foto} alt={f.alt} widths={[400, 700, 1000]} sizes="(min-width: 900px) 45vw, 90vw" loading="lazy" style={`object-position:${f.posicion ?? 'center'}`} />
+          <Image src={f.foto} alt={f.alt} widths={[400, 700, 1000, 1400, 1942]} sizes={f.foto.width / f.foto.height > 2 ? '(min-width: 900px) 68vw, 110vw' : '(min-width: 900px) 45vw, 90vw'} loading="lazy" style={`object-position:${f.posicion ?? 'center'}`} />
           <span class="tile-cap"><span>{f.titulo}</span><Icono nombre="ampliar" size={18} /></span>
         </button>
       </li>
