@@ -55,7 +55,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <main id="contenido"><slot /></main>
     <Footer />
 
-    <a class="wa-float" href={whatsapp()} target="_blank" rel="noopener noreferrer" data-wa-float aria-label="Escríbenos por WhatsApp">
+    <a class="wa-float" href={whatsapp()} data-boton="flotante" target="_blank" rel="noopener noreferrer" data-wa-float aria-label="Escríbenos por WhatsApp">
       <Icono nombre="whatsapp" size={26} />
     </a>
 
@@ -73,6 +73,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     </style>
 
     <script>
+      import { iniciarMedicion } from '../data/medicion';
+      iniciarMedicion();
+
       // Revelado sutil al entrar en pantalla (desactivado con movimiento reducido vía CSS).
       const io = new IntersectionObserver((entries) => {
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }

@@ -46,7 +46,7 @@ const docenteDe = (id: string) => docentes.find((d) => d.cursos.includes(id))?.i
           </div>
 
           <div class="ficha-actions">
-            <a class="btn" href={whatsapp(`Hola, quisiera información sobre el curso de ${c.titulo} y los cupos disponibles.`)} target="_blank" rel="noopener noreferrer">
+            <a class="btn" href={whatsapp(`Hola, quisiera información sobre el curso de ${c.titulo} y los cupos disponibles.`)} data-boton="curso" data-curso={c.titulo} target="_blank" rel="noopener noreferrer">
               <Icono nombre="whatsapp" size={18} />Consultar {c.titulo.toLowerCase()}
             </a>
             {completo

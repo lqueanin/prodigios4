@@ -1,5 +1,5 @@
 ---
-// Consulta breve: arma el mensaje y abre WhatsApp listo para enviar. No guarda ni envía datos por su cuenta.
+// Consulta breve: arma el mensaje y abre WhatsApp listo para enviar. No guarda los datos; solo se mide que hubo una consulta y el instrumento elegido.
 import { contacto, cursos } from '../data/academia';
 // En Contacto es el formulario principal y su título es h2; dentro del cierre es h3.
 interface Props { titulo?: string; nivel?: 'h2' | 'h3' }
@@ -69,6 +69,8 @@ const { titulo = 'Consulta rápida', nivel: Titulo = 'h3' } = Astro.props;
 </style>
 
 <script>
+  import { medir } from '../data/medicion';
+
   document.querySelectorAll<HTMLFormElement>('[data-rapido]').forEach((form) => {
     const nota = form.querySelector<HTMLElement>('[data-nota]')!;
     const nombre = form.elements.namedItem('nombre') as HTMLInputElement;
@@ -100,6 +102,7 @@ const { titulo = 'Consulta rápida', nivel: Titulo = 'h3' } = Astro.props;
       const momentos = datos.getAll('disponibilidad').join(', ').toLowerCase();
       if (momentos) lineas.push(`Disponibilidad: ${momentos}`);
       nota.textContent = 'Abriendo WhatsApp. Revisa tu consulta y pulsa Enviar allí.';
+      medir('consulta_formulario', { curso: v('curso') || 'Aún no lo sé' }); // solo el instrumento, nunca datos personales
       location.assign(`https://wa.me/${form.dataset.numero}?text=${encodeURIComponent(lineas.join('\n'))}`);
     });
   });

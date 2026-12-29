@@ -17,7 +17,7 @@ const { actual } = Astro.props;
       ))}
     </nav>
 
-    <a class="header-wa" href={whatsapp()} target="_blank" rel="noopener noreferrer">
+    <a class="header-wa" href={whatsapp()} data-boton="encabezado" target="_blank" rel="noopener noreferrer">
       <Icono nombre="whatsapp" size={18} /><span>WhatsApp</span>
     </a>
 
@@ -34,7 +34,7 @@ const { actual } = Astro.props;
         </a>
       ))}
     </nav>
-    <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={18} />Escríbenos por WhatsApp</a>
+    <a class="btn" href={whatsapp()} data-boton="menu-movil" target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={18} />Escríbenos por WhatsApp</a>
   </div>
 </header>
 

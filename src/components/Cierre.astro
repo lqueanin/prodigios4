@@ -19,7 +19,7 @@ const { titulo, texto, kicker = 'Consultas', formulario = false } = Astro.props;
       <p class="lead">{texto}</p>
       <div class="cierre-bloque">
       <div class="cierre-actions">
-        <a class="btn" href={whatsapp()} target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} /><span>Escríbenos<span class="btn-resto"> por WhatsApp</span></span></a>
+        <a class="btn" href={whatsapp()} data-boton="cierre" target="_blank" rel="noopener noreferrer"><Icono nombre="whatsapp" size={20} /><span>Escríbenos<span class="btn-resto"> por WhatsApp</span></span></a>
         <a class="link" href={formulario ? '#consulta-rapida' : '/contacto#formulario'}>Usar el formulario</a>
       </div>
       <a class="cierre-lugar" href={contacto.maps} target="_blank" rel="noopener noreferrer" data-reveal style="--i:2">

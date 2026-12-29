@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { contacto, whatsapp } from '../data/academia';
+import { GA4 } from '../data/medicion';
+---
+<Base pagina="privacidad" titulo="Privacidad · Academia de Música Prodigios" descripcion="Qué datos usa este sitio, para qué y cómo desactivar la medición de visitas." noindex>
+  <section class="apertura" aria-labelledby="titulo">
+    <div class="wrap apertura-grid">
+      <h1 id="titulo">Privacidad</h1>
+      <p class="lead">Qué datos usa este sitio y para qué.</p>
+    </div>
+  </section>
+
+  <section class="wrap texto" aria-label="Detalle">
+    <h2>Formulario y WhatsApp</h2>
+    <p>El formulario prepara un mensaje y lo abre en WhatsApp. El sitio no guarda tu nombre, la edad del alumno ni lo que escribes. La academia recibe esos datos solo si envías el mensaje.</p>
+
+    {GA4 && (
+      <>
+        <h2>Medición de visitas</h2>
+        <p>Usamos Google Analytics para saber cuántas personas visitan el sitio, desde qué ciudad aproximada y tipo de dispositivo, qué páginas ven, y cuántas pulsan WhatsApp o usan el formulario. Del formulario solo se registra el instrumento elegido.</p>
+        <p>Para esto, Google guarda cookies en tu navegador y procesa los datos. No los usamos para mostrarte publicidad.</p>
+        <p><button class="btn" type="button" data-medicion>Desactivar la medición</button></p>
+        <p class="estado" role="status" data-estado></p>
+      </>
+    )}
+
+    <h2>Mapa</h2>
+    <p>La página de contacto muestra un mapa de Google, que puede recibir datos técnicos de tu navegador, como la dirección IP.</p>
+
+    <h2>Consultas</h2>
+    <p>Si tienes preguntas sobre tus datos, <a href={whatsapp('Hola, tengo una consulta sobre mis datos personales.')} data-boton="privacidad" target="_blank" rel="noopener noreferrer">escríbenos por WhatsApp</a> o visítanos en {contacto.direccion}.</p>
+  </section>
+</Base>
+
+<style>
+  .texto { padding-bottom: clamp(56px, 7vw, 104px); }
+  .texto > * { max-width: 65ch; }
+  h2 { font-size: 24px; margin: 36px 0 10px; }
+  p + p { margin-top: 12px; }
+  p a { text-decoration: underline; text-underline-offset: 3px; }
+</style>
+
+<script>
+  import { desactivarMedicion, medicionDesactivada } from '../data/medicion';
+  const boton = document.querySelector<HTMLButtonElement>('[data-medicion]');
+  const estado = document.querySelector<HTMLElement>('[data-estado]');
+  if (boton && estado) {
+    const pintar = () => { boton.textContent = medicionDesactivada() ? 'Volver a activar la medición' : 'Desactivar la medición'; };
+    pintar();
+    boton.addEventListener('click', () => {
+      const apagar = !medicionDesactivada();
+      if (!desactivarMedicion(apagar)) { estado.textContent = 'Tu navegador no permite guardar esta preferencia.'; return; }
+      pintar();
+      estado.textContent = apagar ? 'Listo: este navegador ya no se medirá en tus próximas páginas.' : 'La medición está activa de nuevo.';
+    });
+  }
+</script>

@@ -21,7 +21,7 @@ import { paginas, cursos, contacto, whatsapp } from '../data/academia';
     <div>
       <h2>Contacto</h2>
       <a href={contacto.maps} target="_blank" rel="noopener noreferrer">{contacto.direccion}</a>
-      <a href={whatsapp()} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
+      <a href={whatsapp()} data-boton="pie" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
       <a href="/contacto#formulario">Formulario de contacto</a>
     </div>
   </div>
@@ -31,6 +31,7 @@ import { paginas, cursos, contacto, whatsapp } from '../data/academia';
       <a href={contacto.facebook} target="_blank" rel="noopener noreferrer">Facebook</a> ·
       <a href={contacto.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
     </span>
+    <a href="/privacidad">Privacidad</a>
     <a href="#top">Volver arriba ↑</a>
   </div>
 </footer>
